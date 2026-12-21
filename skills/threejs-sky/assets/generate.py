@@ -27,7 +27,7 @@ def ramp(x):
     return v * v * (3 - 2 * v)
 
 
-def puffs(groups):
+def puffs(groups, *, tower=False):
     # Sculpt overlapping rounded volumes. Each group has a broad foundation
     # and several receding layers of progressively smaller lobes.
     alpha, light = np.zeros_like(X), np.zeros_like(X)
@@ -40,9 +40,10 @@ def puffs(groups):
         for u in rng.uniform(-.93, .93, 14):
             size = (.36 + .64*(1 - abs(u))) * height * rng.uniform(.28, .55)
             lobes.append((cx + u*width, cy + .57*size, 1.4*size, size, .17))
-        if height > 110:
-            lobes += [(cx-48, cy+68, 70, 68, .24), (cx+21, cy+99, 73, 89, .29),
-                      (cx+92, cy+44, 55, 54, .30), (cx-1, cy+39, 75, 68, .35)]
+        if tower:
+            # Offset the taller head and leave air underneath its stepped shoulders.
+            lobes += [(cx-36, cy+38, 34, 32, .24), (cx+13, cy+64, 46, 50, .29),
+                      (cx+76, cy+36, 31, 32, .30), (cx+1, cy+23, 55, 33, .35)]
         for x, y, a, b, z in lobes[1:].copy():
             for angle in rng.uniform(-.27, 3.48, 13):
                 r = b*rng.uniform(.17, .45)
@@ -77,8 +78,10 @@ def masks(out):
     low, light = puffs(groups + [(1560,144,168,80), (1730,180,125,88),
         (1812,103,110,37), (2102,100,64,29), (2440,159,126,79),
         (2560,182,112,85), (2620,209,127,70), (2442,270,71,25)])
-    tower, relief = puffs([(1937,149,154,184)])
-    tower *= ramp((Y-92)/51)
+    tower, relief = puffs([(1994,177,111,92)], tower=True)
+    # A broken, translucent lower shelf keeps the warm sky visible below.
+    underside = 148 + 6*np.sin(X/23) + 4*np.sin(X/9 + Y/16)
+    tower *= ramp((Y-underside)/48) * (.78 + .20*ramp((Y-175)/70))
     low *= ramp((Y-41)/58)
     # Broad high cloud is always present. The extra fibres have full range
     # here. Their only intensity reduction is in the runtime material.

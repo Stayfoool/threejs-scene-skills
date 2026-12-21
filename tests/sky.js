@@ -43,7 +43,8 @@ await withPage(async page => {
     check(different(summer,sunset)>w*h*.5,'different palettes');
     u.tower.value = 0;
     const tower = different(frame(),sunset);
-    check(tower>5000,'missing tower');
+    // At this fixed view the tower should remain legible without filling the sky.
+    check(tower>5000 && tower<12000,'tower coverage out of range');
     u.tower.value = 1;
     u.brush.value = 1;
     const strokes = different(frame(),sunset);

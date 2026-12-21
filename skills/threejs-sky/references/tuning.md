@@ -25,7 +25,7 @@
 | banks.png | 基础积云覆盖 | 受光 | 基础薄云 |
 | accents.png | 主体大积云覆盖 | 受光 | 额外羽毛云原始强度 |
 
-生成器用固定种子叠加多尺度椭圆、受光梯度和周期噪声。调整云团时先改 [generate.py](../assets/generate.py) 的 groups 和 tower，再调光照。改动前可用 `python generate.py --out draft` 在别处重建，确认后再替换 PNG。直接运行示例不需要 Python。预览验证环境为 Python 3.12、NumPy 2.5.5、Pillow 13.0.0，版本变化可能影响编码。
+生成器用固定种子叠加多尺度椭圆、受光梯度和周期噪声。在 [generate.py](../assets/generate.py) 中，groups 控制基础云团。调整主体大积云时，先改 tower=True 对应的云瓣高度和宽度，再调 underside 控制云底渐隐。只降低整朵云的不透明度容易让云峰失去体积。固定种子和第 0 秒的机位，确认云底与山脊之间有留白。改动前可用 `python generate.py --out draft` 在别处重建，确认后再替换 PNG。直接运行示例不需要 Python。预览验证环境为 Python 3.12、NumPy 2.5.5、Pillow 13.0.0，版本变化可能影响编码。
 
 羽毛云加入量为原始蒙版 × 0.4 × 场景基础混合系数 × 高度衰减。未衰减处夏日最大混合量约 0.276，晚霞约 0.268。此项不改变原有高云。笔触只在局部剪影采样差异明显时起效，会增加取样开销。
 

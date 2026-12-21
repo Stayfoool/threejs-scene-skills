@@ -9,6 +9,13 @@
 
 ![同机位预设对比，左侧夏日，右侧晚霞](previews/sky/presets.jpg)
 
+## 灵感与致谢 · Credits
+
+- 感谢 [Kevin Ngo](https://x.com/kevin_t_ngo) 的 [What the Water Keeps](https://what-the-water-keeps.vercel.app/)（Vercel）。太阳旁的积云构图、高空羽毛云和云边笔触给了天空篇灵感。
+- 感谢 `@blendi`、`@rehan`、`@pmar` 和 `@nick` 的 [Small Magic](https://patch.gg/games/blendi/small-magic)（Patch）。树木篇从中借鉴了植被的层次、树冠边缘的疏密和枝叶随风轻摆的节奏。
+
+本仓库独立实现了示例与预览，未收录上述作品的代码、美术或截图。仓库的 MIT 许可只适用于本项目发布的原创内容。
+
 ## 第一次运行
 
 1. 安装 Node.js（建议 22 或更高版本）。在本页点击 **Code → Download ZIP**，解压后打开包含 `package.json` 的文件夹。
@@ -48,7 +55,7 @@ renderer.setAnimationLoop(ms => {
 });
 ```
 
-已有动画循环时把 `sky.update` 加在原有渲染调用前。切换场景时调用 `sky.dispose()`。天空不改项目的主光源。大积云在第 0 秒位于太阳左侧，之后随低云飘移。全景贴图适合从地面观察，上升到云中需要体积云方案。
+已有动画循环时把 `sky.update` 加在原有渲染调用前。切换场景时调用 `sky.dispose()`。天空不改项目的主光源。大积云在第 0 秒位于太阳左侧，云底渐淡，山脊上方留出暖色天空。之后它随低云飘移。全景贴图适合从地面观察，上升到云中需要体积云方案。
 
 | 同机位对比 | A | B | 观察重点 |
 | --- | --- | --- | --- |
