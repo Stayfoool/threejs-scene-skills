@@ -14,6 +14,7 @@ const fragmentShader = `
 varying vec3 skyRay;
 uniform sampler2D banks, accents;
 uniform vec3 origin;
+uniform float profile;
 uniform float time, yaw, dusk, tower, feather, brush, lowSpeed, highSpeed;
 const float tau = 6.28318530718;
 
@@ -50,6 +51,16 @@ void main() {
   high.y += .027*sin(high.x*tau*5. + .04*u);
   float bend = sin(low.x*tau*17. + uv.y*5. - t*.16);
   low += vec2(.00042,.0048)*bend + vec2(.00021,.002)*cos(low.x*tau*31.+t*.19);
+  // Recompose a periodic field rather than duplicating two full panoramas.
+  if (profile==1.) {
+    low += vec2(.213,.038*sin(low.x*tau*6.));
+    low.y *= 1.36;
+    high.x += .14;
+  } else if (profile==2.) {
+    low.x += .062+.018*sin(low.x*tau*4.);
+    low.y *= .91;
+    high.x -= .22;
+  }
   vec2 mass = cloud(low,dx,dy);
   if (brush > 0.) {
     // Restrict broken strokes to silhouettes and small gaps.
@@ -73,6 +84,11 @@ void main() {
   sky *= 1.-.21*smoothstep(.62,1.,h);
   vec3 warmth = mix(vec3(1.,.84,.62),vec3(1.,.55,.23),dusk);
   sky = mix(sky,warmth,facing*(1.-smoothstep(.065,.55,h))*mix(.62,.9,dusk));
+  if (profile==1.) {
+    sky = mix(sky,vec3(.22,.67,.91),.51*smoothstep(.09,.32,h));
+    mass.x *= .86;
+  }
+  if (profile==2.) sky=mix(sky,vec3(.23,.56,.84),.45*smoothstep(.13,.4,h));
   float glow = exp(-k*mix(7.,4.8,dusk));
   sky = mix(sky,vec3(1.,.88,.52),glow*.91);
   vec3 silk = mix(vec3(1.,.987,.947),vec3(1.,.785,.53),dusk);
@@ -85,25 +101,40 @@ void main() {
 
   float light = smoothstep(.12,.89,mass.g);
   vec3 summer = mix(vec3(.66,.78,.89),vec3(1.,.992,.955),light);
-  vec3 base = mix(vec3(.69,.59,.51),vec3(.93,.53,.30),facing);
+  vec3 base = mix(vec3(.77,.65,.56),vec3(.96,.61,.405),facing);
   vec3 top = mix(vec3(1.,.735,.49),vec3(1.,.857,.55),facing);
   vec3 evening = mix(base,top,light);
   vec3 tint = mix(summer,evening,dusk);
   float alpha = mass.r*smoothstep(.035,.136,h)*(1.-smoothstep(.52,.68,h));
   sky = mix(sky,tint,alpha*mix(.933,.988,dusk));
   sky += vec3(.22,.147,.077)*glow*(1.-alpha*.91);
+  if (profile==3.) {
+    vec3 blue = mix(vec3(.30,.49,.64),vec3(.043,.131,.28),smoothstep(.06,.57,h));
+    float ember = exp(-pow(abs(h-.108)*9.5,2.))*max(.0,cos(az-.18));
+    blue = mix(blue,vec3(1.,.52,.235),.78*ember);
+    vec2 field = vec2(uv.x*352.,h*46.);
+    vec2 cell = floor(field);
+    float seed = fract(sin(dot(cell,vec2(75.31,32.77)))*6133.2);
+    vec2 star = fract(field)-.22-.56*fract(vec2(17.,37.)*seed);
+    blue += vec3(.79,.88,1.)*smoothstep(.91,1.,seed)*exp(-dot(star,star)*145.)
+          *smoothstep(.23,.46,h)*(1.-smoothstep(.84,.995,h));
+    blue = mix(blue,vec3(.52,.67,.80),fade*(.49*haze+.4*.67*wisps*feather));
+    vec3 nightCloud = mix(vec3(.24,.365,.505),vec3(.5,.61,.73),light);
+    sky = mix(blue,mix(nightCloud,vec3(.99,.585,.36),ember*.82),alpha);
+  }
   // Palette values above are sRGB. Convert before Three's output transform.
   gl_FragColor = sRGBTransferEOTF(vec4(sky,1.));
   #include <colorspace_fragment>
 }`;
 
+const modes = {summer:0,sunset:0,valley:1,cape:2,blue:3};
 export async function createSky({
-  mode = 'summer', tower = mode === 'sunset', feather = false, brush = false,
+  mode = 'summer', tower = mode === 'sunset' || mode === 'cape', feather = false, brush = false,
   yaw = 0, origin = [0,0,0], lowSpeed = 1, highSpeed = 1,
   banksURL = new URL('./banks.png',import.meta.url).href,
   accentsURL = new URL('./accents.png',import.meta.url).href
 } = {}) {
-  if (!['summer','sunset'].includes(mode)) throw new RangeError('Expected summer or sunset');
+  if (!Object.hasOwn(modes,mode)) throw new RangeError('Unknown sky mode');
   const loader = new T.TextureLoader();
   const results = await Promise.allSettled([banksURL,accentsURL].map(url=>loader.loadAsync(url)));
   const failed = results.find(r => r.status === 'rejected');
@@ -117,7 +148,7 @@ export async function createSky({
     return map;
   });
   const parameters = {banks,accents,time:0,yaw,origin:new T.Vector3(...origin),
-    dusk:Number(mode==='sunset'),tower:+!!tower,feather:+!!feather,brush:+!!brush,lowSpeed,highSpeed};
+    profile:modes[mode],dusk:Number(mode==='sunset'),tower:+!!tower,feather:+!!feather,brush:+!!brush,lowSpeed,highSpeed};
   const uniforms = Object.fromEntries(Object.entries(parameters).map(([k,value])=>[k,{value}]));
   const material = new T.ShaderMaterial({
     uniforms,vertexShader,fragmentShader,side:T.BackSide,depthWrite:false,toneMapped:false
@@ -127,6 +158,12 @@ export async function createSky({
   object.renderOrder = -1000;
   return {
     object,
+    setMode(next) {
+      if (!Object.hasOwn(modes,next)) throw new RangeError('Unknown sky mode');
+      uniforms.profile.value=modes[next];
+      uniforms.dusk.value=Number(next==='sunset');
+      uniforms.tower.value=Number(next==='sunset'||next==='cape');
+    },
     update(seconds) { uniforms.time.value = seconds; },
     dispose() {
       object.removeFromParent();

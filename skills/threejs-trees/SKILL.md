@@ -26,6 +26,8 @@ tree.update(timeMs / 1000, camera);
 - 需要树影时打开 `renderer.shadowMap.enabled`、方向光的 `castShadow` 和地面的 `receiveShadow`。把整棵树及投影区域放入阴影相机范围。传给 `sun` 的是树局部空间中指向光源的向量。移除树时调用 `tree.dispose()`。
 - 若项目使用 WebGPU、点光源阴影或离线模型导出，先说明移植范围。该实现的风动依赖 WebGL 着色器和方向光深度材质。
 
+远处需要成片防护林时，可单独复制 [grove.js](assets/grove.js)，导入 `createGrove` 后执行 `const grove = createGrove(); grove.object.position.z = -16; scene.add(grove.object);`。退出时调用 `grove.dispose()`。两排林带共用两次实例绘制，适合远景，近处继续用 createTree。林带尺寸由 groups、spacing、height 控制。
+
 ## 把握树形与风动
 
 1. 先看轮廓。让子枝从父枝曲线上取点，保持渐细、适度弯曲。樟树保留低处分叉间的空隙。垂柳用同一条曲线从枝端外拱到柳梢，沿途连续铺叶，避免顶部堆球再接垂直条带。

@@ -9,6 +9,13 @@ await withPage(async page => {
       if (!ok) throw Error(label);
     }
     const stats = {};
+    const grove = document.querySelector('#grove');
+    draw(0);
+    const {calls,triangles} = renderer.info.render;
+    grove.click();
+    draw(0);
+    check(renderer.info.render.calls===calls+2 && renderer.info.render.triangles===triangles+10560,'grove cost');
+    grove.click();
     renderer.setSize(400,360,false);
     camera.aspect = 400/360;
     camera.updateProjectionMatrix();

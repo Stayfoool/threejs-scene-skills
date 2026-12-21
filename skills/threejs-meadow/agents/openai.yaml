@@ -1,0 +1,4 @@
+interface:
+  display_name: "Three.js 草地与道路"
+  short_description: "为 Three.js 场景制作草土衔接、稻浪、自然路肩、路边野菊与狗尾巴草"
+  default_prompt: "请用 $threejs-meadow 在土路两侧种下野花，保留干净的路心和柔和的稻浪。"

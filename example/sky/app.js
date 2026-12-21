@@ -42,16 +42,16 @@ function sync() {
 }
 function preset(mode) {
   const dusk = mode==='sunset';
-  uniforms.dusk.value = +dusk;
-  for (const key of ['summer','sunset']) $(key).setAttribute('aria-pressed',mode===key);
-  $('tower').checked = dusk;
+  sky.setMode(mode);
+  for (const key of ['summer','sunset','valley','cape','blue']) $(key).setAttribute('aria-pressed',mode===key);
+  $('tower').checked = dusk || mode==='cape';
   $('feather').checked = $('brush').checked = false;
   sync();
 }
-for (const id of ['summer','sunset']) $(id).onclick = () => preset(id);
+for (const id of ['summer','sunset','valley','cape','blue']) $(id).onclick = () => preset(id);
 for (const box of document.querySelectorAll('input')) box.onchange = sync;
 $('reset').onclick = () => { resize(); elapsed = 0; };
-$('valley').onclick = () => { view(.072,0,17); $('mist').checked=true; sync(); };
+$('ridge').onclick = () => { view(.072,0,17); $('mist').checked=true; sync(); };
 let drag;
 canvas.onpointerdown = e => {
   canvas.setPointerCapture(e.pointerId);

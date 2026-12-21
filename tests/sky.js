@@ -33,6 +33,14 @@ await withPage(async page => {
     }
     check(!u.dusk.value && !u.tower.value && !u.brush.value && !u.feather.value,'summer defaults');
     const summer = frame();
+    const baseCalls=renderer.info.render.calls;
+    for(const mode of ['valley','cape','blue']){
+      preset(mode);
+      const a=frame();
+      check(different(summer,a)>8000 && different(a,frame(12))>500,mode);
+      check(u.tower.value===Number(mode==='cape') && baseCalls===renderer.info.render.calls,'profile default or cost');
+    }
+    preset('summer');
     check(!different(summer,frame()),'repeatability');
     camera.position.x = 124;
     check(different(summer,frame())>500,'cloud parallax');
@@ -118,7 +126,7 @@ await withPage(async page => {
   await page.waitForFunction(()=>document.querySelector('#hint').textContent.includes('拖动'));
   await page.click('#sunset');
   assert.equal(await page.isChecked('#tower'),true);
-  await page.click('#valley');
+  await page.click('#ridge');
   assert.equal(await page.isChecked('#mist'),true);
   await page.selectOption('#speed','0');
   await page.click('#reset');

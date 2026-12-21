@@ -5,7 +5,14 @@
 | 篇目 | 本机示例（先启动服务） | 说明 |
 | --- | --- | --- |
 | 01 · [风格化树木](skills/threejs-trees/SKILL.md) | [树木图鉴](http://127.0.0.1:4173/) | 六种树、叶簇微风、同步树影、远近细节 |
-| 02 · [天空与云层](skills/threejs-sky/SKILL.md) | [观云台](http://127.0.0.1:4173/sky/) | 夏日轻云、暖橙晚霞、分层流云和可选山腰薄雾 |
+| 02 · [天空与云层](skills/threejs-sky/SKILL.md) | [观云台](http://127.0.0.1:4173/sky/) | 五种天色、分层流云和可选山腰薄雾 |
+| 03 · [草地与道路](skills/threejs-meadow/SKILL.md) | [实时示例](http://127.0.0.1:4173/meadow/) | 草土衔接、疏密、野菊、狗尾巴草与稻浪 |
+| 04 · [河流与浅滩](skills/threejs-river/SKILL.md) | [实时示例](http://127.0.0.1:4173/river/) | 卵石泥沙、水草浮叶与可选顺流起伏 |
+| 05 · [海岸与海浪](skills/threejs-coast/SKILL.md) | [实时示例](http://127.0.0.1:4173/coast/) | 近岸长涌、礁石泡沫、浅海与帆船 |
+| 06 · [夜景灯光](skills/threejs-night/SKILL.md) | [实时示例](http://127.0.0.1:4173/night/) | 街灯光池、亮窗与桥灯对应的河面倒影 |
+| 07 · [鸟类与萤火虫](skills/threejs-wildlife/SKILL.md) | [实时示例](http://127.0.0.1:4173/wildlife/) | 归鸟、白鹭涉水起飞、涟漪与避光萤火虫 |
+
+启动服务后打开 [七篇场景图鉴](http://127.0.0.1:4173/review/)，可逐项查看对比图、动图与绘制统计。所有示例都用独立生成的布景。
 
 ![同机位预设对比，左侧夏日，右侧晚霞](previews/sky/presets.jpg)
 
@@ -22,7 +29,7 @@ Inspired by and technically informed by Small Magic and What the Water Keeps. In
 
 ## 第一次运行
 
-1. 安装 Node.js（建议 22 或更高版本）。在本页点击 **Code → Download ZIP**，解压后打开包含 `package.json` 的文件夹。
+1. 安装 Node.js（建议 22 或更高版本）。打开包含 `package.json` 的本地仓库目录。使用 ZIP 时请先解压。
 2. 在该文件夹打开终端，依次执行下面两行。首次安装需要联网，之后示例从本机加载代码和贴图。
 
 ```sh
@@ -36,13 +43,66 @@ Windows 如果提示 PowerShell 无法执行 npm.ps1，可以换成 `npm.cmd ci`
 
 ## 在 Codex 里使用
 
-复制需要的整个技能目录到目标项目的 `.agents/skills/` 下。没有该目录时可以新建。以天空为例，确认文件位于 `.agents/skills/threejs-sky/SKILL.md`，旁边保留 assets、references、agents 和 LICENSE。两个技能可以分别安装。打开目标项目，试试下面的提示词。若技能还未显示，重启 Codex 后再试。
+复制需要的整个技能目录到目标项目的 `.agents/skills/` 下。没有该目录时可以新建。以天空为例，确认文件位于 `.agents/skills/threejs-sky/SKILL.md`，保留该技能目录下的全部文件，包括 LICENSE。七个技能可以分别安装。打开目标项目，试试下面的提示词。若技能还未显示，重启 Codex 后再试。
 
 > 请用 $threejs-sky 把现有 Three.js 场景改成暖橙晚霞，保持原有山形，只给远坡加一条缓慢移动的薄雾。分别展示云层流动和薄雾开关的同机位对比。
 
 > 请用 $threejs-trees 在现有的 Three.js 场景里种一棵 6 米左右的垂柳。枝干固定，让柳梢和地面树影一起随微风摆动。给我看无风与微风的同机位动图。
 
+> 请用 $threejs-river 在近岸加入卵石泥沙和成簇的水草。默认保留细波，另给我看顺流起伏开关的动图。
+
 更多安装方式见 [Codex 技能文档](https://developers.openai.com/codex/skills/)。
+
+## 03 至 07 · 快速试用
+
+打开任一实时示例，从下拉框选机位。按「暂停」后拖动进度，勾选或取消一项，观察同一时刻的变化。点「恢复默认」还原开关，点「从头看」重置当前机位与时间。各篇的参数属于本套风格的起点，可按自己的需求取舍。
+
+这五篇可以单独复制对应的 JS 和 LICENSE。模块只导入 `three`，每篇的 `createScene()` 返回完整演示布景。接入已有场景时只移植需要的部分，避免叠加地面、水面或两套光照。每篇的 SKILL.md 都附接入代码。绘制次数与三角形是单帧渲染统计，不能据此推算帧率。
+
+### 03 · 草地与道路
+
+[技能与接入](skills/threejs-meadow/SKILL.md) · [独立代码](skills/threejs-meadow/assets/meadow.js) · [同机位总图](previews/meadow/review.jpg)
+
+先看近处根土、远处田底，再看路肩高低疏密。微风中根部固定，路心留空。默认 7 次绘制、363,966 个三角形。低配设备可先把 density 调到 0.5。
+
+[田底与远景](previews/meadow/soil.jpg)　·　[成片疏密](previews/meadow/patches.jpg)　·　[野菊与狗尾巴草](previews/meadow/flowers.jpg) [动图](previews/meadow/flowers.gif)　·　[自然路肩](previews/meadow/shoulder.jpg)　·　[稻浪](previews/meadow/breeze.jpg) [动图](previews/meadow/breeze.gif)
+
+### 04 · 河流与浅滩
+
+[技能与接入](skills/threejs-river/SKILL.md) · [独立代码](skills/threejs-river/assets/river.js) · [同机位总图](previews/river/review.jpg)
+
+河心保留细波，近岸看卵石向泥沙过渡。第三行的顺流起伏默认关闭。默认 2 次绘制、28,094 个三角形。近岸卵石主要消耗像素计算。
+
+[卵石泥沙](previews/river/bed.jpg) [动图](previews/river/bed.gif)　·　[岸草与浮叶](previews/river/plants.jpg) [动图](previews/river/plants.gif)　·　[可选顺流起伏](previews/river/flow.jpg) [动图](previews/river/flow.gif)
+
+### 05 · 海岸与海浪
+
+[技能与接入](skills/threejs-coast/SKILL.md) · [独立代码](skills/threejs-coast/assets/coast.js) · [同机位总图](previews/coast/review.jpg)
+
+看波峰是否遮挡后面的水面，泡沫是否围着礁石进退，船身是否随浪倾斜。默认 6 次绘制、46,946 个三角形。长涌增加 46,206 个三角形。
+
+[长涌](previews/coast/swell.jpg) [动图](previews/coast/swell.gif)　·　[礁石泡沫](previews/coast/foam.jpg) [动图](previews/coast/foam.gif)　·　[浅海色差](previews/coast/shallows.jpg) [动图](previews/coast/shallows.gif)　·　[帆船随浪](previews/coast/boat.jpg) [动图](previews/coast/boat.gif)
+
+### 06 · 夜景灯光
+
+[技能与接入](skills/threejs-night/SKILL.md) · [独立代码](skills/threejs-night/assets/night.js) · [同机位总图](previews/night/review.jpg)
+
+路面亮度从灯下向外渐弱。关掉亮窗后，水面只保留来自桥灯的碎光。默认 6 次绘制、4,588 个三角形、5 个点。灯越多，水面逐像素计算越重。
+
+[路面光池](previews/night/pools.jpg)　·　[亮窗联动](previews/night/windows.jpg) [动图](previews/night/windows.gif)　·　[河岸灯影](previews/night/reflections.jpg) [动图](previews/night/reflections.gif)
+
+### 07 · 鸟类与萤火虫
+
+[技能与接入](skills/threejs-wildlife/SKILL.md) · [独立代码](skills/threejs-wildlife/assets/wildlife.js) · [同机位总图](previews/wildlife/review.jpg)
+
+停在 1.8 秒检查离水姿态。切到萤火虫机位，从上方观察灯下的留白。归鸟增加 1 次绘制。白鹭在 1.8 秒时增加 3 次绘制、3,016 个三角形。92 只萤火虫增加 1 次绘制。
+
+[归鸟](previews/wildlife/flock.jpg) [动图](previews/wildlife/flock.gif)　·　[白鹭与涟漪](previews/wildlife/egret.jpg) [动图](previews/wildlife/egret.gif)　·　[萤火虫](previews/wildlife/flies.jpg) [动图](previews/wildlife/flies.gif)
+
+### 跨篇组合
+
+- 河谷天空配浅滩，海岬积云配海浪，蓝调余晖配街灯。天空篇负责天色，不自动改变地面材质。把雾色和主光方向对齐。
+- 夜景篇生成的 `lampPools` 可以直接传给鸟类篇的 `createFireflies`。浅滩上的白鹭用鸟类篇的 `wadingBird`，水面仍由河流篇负责。各篇互不导入。
 
 ## 02 · 天空与云层
 
@@ -64,6 +124,9 @@ renderer.setAnimationLoop(ms => {
 | 同机位对比 | A | B | 观察重点 |
 | --- | --- | --- | --- |
 | [预设](previews/sky/presets.jpg) | summer | sunset | 夏日轻盈、晚霞暖橙，太阳高度和云形随预设变化 |
+| [河谷](previews/sky/valley.jpg) | summer | valley | [沿树线流动的低云](previews/sky/valley.gif) |
+| [海岬](previews/sky/cape.jpg) | summer | cape | [保留云下空隙](previews/sky/cape.gif) |
+| [蓝调](previews/sky/blue.jpg) | summer | blue | [地平线的暖色余晖](previews/sky/blue.gif) |
 | [主体大积云](previews/sky/tower.jpg) | 关 | 开 | 晚霞默认开启，夏日可选 |
 | [淡羽毛云](previews/sky/feather.jpg) | 原有高云 | 额外羽毛云 | 默认关。打开时仅新增层取原强度的 40% |
 | [云边笔触](previews/sky/brush.jpg) | 蓬松轮廓 | 碎笔触 | 默认关，放大观察顶部边缘 |
@@ -126,6 +189,7 @@ renderer.setAnimationLoop(ms => {
 | [近看独立叶](previews/leaves.jpg) | 中景切近景 | 看树冠边缘的叶片折面 |
 | [远近细节](previews/lod.jpg) | 固定远景切固定近景 | 比较外轮廓，留意稀疏的缝隙 |
 | [柳条弧线](previews/willow.jpg) | arch 从 0 到 1 | 从枝端向外拱起，再一路垂到梢端 |
+| [远林](previews/trees/grove.jpg) | 关到开 | 两排 96 棵树增加 2 次绘制、10,560 个三角形。可单独用 [grove.js](skills/threejs-trees/assets/grove.js) |
 
 **风动** · 左侧无风，右侧风力 1.5，每段循环 4 秒。先看樟树主干分叉保持原位，再看垂柳梢端和地面树影。
 
@@ -138,12 +202,23 @@ renderer.setAnimationLoop(ms => {
 
 ## 测试环境与验证
 
-两个示例使用 Three.js 0.180.0 的 WebGLRenderer。树木示例还使用 Canvas 2D 与方向光阴影。升级版本时请复测着色器。WebGPU、点光源动态阴影和导出为静态模型需要另做适配。
+七篇示例使用 Three.js 0.180.0 的 WebGLRenderer。树木示例还使用 Canvas 2D 与方向光阴影。升级版本时请复测着色器。WebGPU、点光源动态阴影和导出为静态模型需要另做适配。
 
-执行 `npm test` 可在本机浏览器里检查六种树、远近切换、种子复现、枝干稳定、风动和投影，以及两种天色、云层分速、羽毛云混合量、薄雾范围与几何不变性。测试在 Windows 默认调用 Edge，其他平台调用 Chrome，也可通过环境变量 `BROWSER_PATH` 指定本地 Chromium 系浏览器的可执行文件。浏览器仅用于开发测试和预览。
+执行 `npm test` 可在本机浏览器里检查六种树、远近切换、种子复现、枝干稳定、风动和投影，以及五种天色、云层分速、羽毛云混合量、薄雾范围与几何不变性。其余各篇验证开关差异、暂停重播、帆船高度、白鹭进度、萤火虫避光与页面入口。测试在 Windows 默认调用 Edge，其他平台调用 Chrome，也可通过环境变量 `BROWSER_PATH` 指定本地 Chromium 系浏览器的可执行文件。浏览器仅用于开发测试和预览。
+
+### 重新采集七篇图鉴
+
+开发时安装上文中的 Python 依赖。依次执行以下命令更新单篇的同机位图和动图，把 `coast` 替换为 `trees`、`sky`、`meadow`、`river`、`night` 或 `wildlife` 可重做对应篇目的新增对照。原有天空图组使用上文的专用脚本。树木篇的原有图组保留，新增采集只重做远林对照。
+
+```sh
+node tests/capture.js coast
+python tests/compose.py coast
+```
+
+静帧每侧 848 × 477，动图每侧 416 × 234，每秒 10 帧。各组的采样步长见对应模块的 `pairs` 或采集脚本。动图循环会回到开头。以实时示例为准。
 
 ## 授权与后续
 
 原创技能、示例、文档和预览采用 [MIT 许可](LICENSE)，可修改、分发和商用，请保留版权和许可声明。Three.js（MIT）与开发测试依赖 Playwright Core（Apache-2.0）通过 npm 安装，各自遵循随包许可。可选生成工具 NumPy（含 BSD-3-Clause、0BSD、MIT、Zlib、CC0-1.0 组件）和 Pillow（MIT-CMU）通过 pip 安装。树形和贴图由本仓库的代码生成，无需下载外部美术资源。
 
-后续方向为水面。植被风场、田野与草花分布、远景林带和植被绘制优化列为候选，尚未作为新技能发布。
+更大范围的植被风场与分块绘制优化仍可另行试验。草地篇采用局部柔和稻浪。

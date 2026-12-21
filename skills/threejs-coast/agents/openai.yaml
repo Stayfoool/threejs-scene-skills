@@ -1,0 +1,4 @@
+interface:
+  display_name: "Three.js 海岸与海浪"
+  short_description: "为 Three.js 场景制作近岸长涌、礁石泡沫、浅海色差与随浪起伏的帆船"
+  default_prompt: "请用 $threejs-coast 让海面、礁石泡沫和帆船跟随同一组波浪。"

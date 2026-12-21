@@ -1,6 +1,6 @@
 ---
 name: threejs-sky
-description: 为 Three.js WebGL 场景制作夏日轻云、暖橙晚霞、分层流动的全景天空，或只在远山和远坡树林添加山腰薄雾。Use for procedural skies, drifting cirrus, sunset cumulus and local mountain mist.
+description: 为 Three.js WebGL 场景制作夏日轻云、暖橙晚霞、河谷、海岬、蓝调余晖、分层流动的全景天空，或只在远山和远坡树林添加山腰薄雾。Use for procedural skies, drifting cirrus, sunset cumulus and local mountain mist.
 ---
 
 # 天空与云层
@@ -11,6 +11,7 @@ description: 为 Three.js WebGL 场景制作夏日轻云、暖橙晚霞、分层
 
 - 夏日用 `summer`。保留蓝天、轻盈蓬松的低云与较高的薄云，留出透气的空隙。主体大积云按需开启。
 - 晚霞用 `sunset`。暖橙集中在低太阳附近，上空保留冷色。主体大积云初始位于太阳左侧。保留高低错落的云峰，收薄云底，让云下的天空透出来。避免整片天空染紫、云底压成乌云。
+- 河谷用 `valley`，低云压到树线附近。海岬用 `cape`，默认带主体大积云。蓝调用 `blue`，把暖色限制在地平线，高空星点随云遮挡。运行时可调用 `sky.setMode("blue")`。
 - 额外羽毛云 `feather` 和云边笔触 `brush` 均默认关闭。前者在着色器里已按原始新增量乘一次 0.4，使用布尔开关即可。基础高云独立保留。后者只适合需要细碎轮廓的变化版。
 
 ## 接入天空

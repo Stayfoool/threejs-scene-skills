@@ -1,0 +1,4 @@
+interface:
+  display_name: "Three.js 夜景灯光"
+  short_description: "为 Three.js 场景制作街灯光池以及与真实亮窗和桥灯位置对应的水中倒影"
+  default_prompt: "请用 $threejs-night 给夜景添加路灯和河面灯影，检查亮窗和倒影是否对齐。"

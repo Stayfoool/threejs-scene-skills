@@ -1,0 +1,4 @@
+interface:
+  display_name: "Three.js 鸟类与萤火虫"
+  short_description: "为 Three.js 场景制作归鸟、白鹭涉水起飞与涟漪，以及避开光池的萤火虫"
+  default_prompt: "请用 $threejs-wildlife 做一段白鹭从涉水到起飞的动画，暂停后检查水滴与鸟翼。"

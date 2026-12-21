@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>七篇场景图鉴 · Three.js</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6ef;color:#173d39;font:16px/1.75 system-ui,sans-serif}
+main,nav{max-width:980px;margin:auto;padding:0 24px}
+header{padding:48px 0 18px}small,b{font-weight:650;letter-spacing:.14em;color:#487264}
+h1,h2,p{margin:5px 0 10px}h1{font-size:clamp(30px,6vw,48px);line-height:1.3}
+h2{font-size:clamp(21px,4vw,28px)}b{margin-right:.7em;font-size:16px}
+nav{display:flex;gap:9px 20px;flex-wrap:wrap}a{color:#1b655a;text-underline-offset:4px}
+article{border-top:1px solid #b7c4b8;margin:32px 0 48px;padding-top:18px}
+section{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+section a{padding:6px 14px;color:white;background:#22574b;text-decoration:none;border-radius:8px}
+img{display:block;width:100%;height:auto;border-radius:10px}
+ol{padding-left:25px;display:flex;gap:5px 40px;flex-wrap:wrap;font-size:15px}
+li a+a,li a[href$=".gif"]{margin-left:8px}footer{font-size:14px;color:#54675f}
+a:hover{color:#ad531a}section a:hover{background:#ad531a;color:white}
+@media(max-width:540px){main,nav{padding:0 14px}body{font-size:15px}header{padding-top:24px}section a{font-size:14px}article{margin:22px 0 30px}}
+</style></head>
+<body><main id="top"><header>
+<small>THREE.JS　/　SCENE SKILLS</small>
+<h1>七篇场景图鉴</h1>
+<p>先看同机位对比，再进入实时示例调整。左侧 A 是基线，右侧 B 展示变化。点图放大，下方可打开单项大图和动图。</p>
+<footer>绘制次数和三角形取自独立示例固定机位的单帧统计。动图为采样回放，实际速度请看实时示例。</footer>
+</header></main>
+<nav aria-label="分类"><a href="#trees">01 风格化树木</a>
+<a href="#sky">02 天空与云层</a>
+<a href="#meadow">03 草地与道路</a>
+<a href="#river">04 河流与浅滩</a>
+<a href="#coast">05 海岸与海浪</a>
+<a href="#night">06 夜景灯光</a>
+<a href="#wildlife">07 鸟类与萤火虫</a></nav>
+<div class="content" style="max-width:980px;margin:auto;padding:0 clamp(14px,3vw,24px)">
+<article id="trees">
+<section><h2><b>01</b>风格化树木</h2><a href="/">实时示例 ↗</a></section>
+<p>图中右侧加入两排远林。点下方单项看分叉和柳条的连续性，再看风起时的树干和树影。</p>
+<a href="/previews/trees/review.jpg"><img loading="lazy" width="920" height="262" src="/previews/trees/review.jpg" alt="风格化树木同机位对照 · 远林"></a>
+<ol>
+<li><a href="/previews/trees/grove.jpg">远林</a></li>
+<li><a href="/previews/wood.jpg">渐细分叉</a></li>
+<li><a href="/previews/normals.jpg">混合法线</a></li>
+<li><a href="/previews/tones.jpg">冷暖</a></li>
+<li><a href="/previews/shade.jpg">遮光</a></li>
+<li><a href="/previews/leaves.jpg">独立叶</a></li>
+<li><a href="/previews/lod.jpg">远近</a></li>
+<li><a href="/previews/willow.jpg">柳条</a></li>
+<li>樟树微风<a href="/previews/camphor-wind.gif">动图</a></li>
+<li>柳梢和树影<a href="/previews/willow-wind.gif">动图</a></li>
+</ol><footer>远林增加 2 次绘制、10,560 个三角形，适合远景。　<a href="#top">回目录 ↑</a></footer>
+</article>
+<article id="sky">
+<section><h2><b>02</b>天空与云层</h2><a href="/sky/">实时示例 ↗</a></section>
+<p>前三组左图均为夏日。右图依次看河谷的低云、海岬的云峰和蓝调下的暖色地平线。</p>
+<a href="/previews/sky/review.jpg"><img loading="lazy" width="920" height="786" src="/previews/sky/review.jpg" alt="天空与云层同机位对照 · 河谷天空、海岬积云、蓝调余晖"></a>
+<ol>
+<li><a href="/previews/sky/valley.jpg">河谷天空</a><a href="/previews/sky/valley.gif">动图</a></li>
+<li><a href="/previews/sky/cape.jpg">海岬积云</a><a href="/previews/sky/cape.gif">动图</a></li>
+<li><a href="/previews/sky/blue.jpg">蓝调余晖</a><a href="/previews/sky/blue.gif">动图</a></li>
+<li><a href="/previews/sky/presets.jpg">夏日与晚霞</a></li>
+<li><a href="/previews/sky/tower.jpg">主体大积云</a></li>
+<li><a href="/previews/sky/feather.jpg">可选羽毛云</a></li>
+<li><a href="/previews/sky/brush.jpg">可选笔触</a></li>
+<li><a href="/previews/sky/mist.jpg">可选山腰薄雾</a><a href="/previews/sky/mist.gif">动图</a></li>
+<li>分层流云<a href="/previews/sky/clouds.gif">动图</a></li>
+</ol><footer>示例 5 次绘制、15,411 个三角形。天空适合从地面观看。　<a href="#top">回目录 ↑</a></footer>
+</article>
+<article id="meadow">
+<section><h2><b>03</b>草地与道路</h2><a href="/meadow/">实时示例 ↗</a></section>
+<p>先看近处根土、远处田底，再看路肩高低疏密。微风中根部固定，路心留空。</p>
+<a href="/previews/meadow/review.jpg"><img loading="lazy" width="920" height="1310" src="/previews/meadow/review.jpg" alt="草地与道路同机位对照 · 田底与远景、成片疏密、野菊与狗尾巴草、自然路肩、稻浪"></a>
+<ol>
+<li><a href="/previews/meadow/soil.jpg">田底与远景</a></li>
+<li><a href="/previews/meadow/patches.jpg">成片疏密</a></li>
+<li><a href="/previews/meadow/flowers.jpg">野菊与狗尾巴草</a><a href="/previews/meadow/flowers.gif">动图</a></li>
+<li><a href="/previews/meadow/shoulder.jpg">自然路肩</a></li>
+<li><a href="/previews/meadow/breeze.jpg">稻浪</a><a href="/previews/meadow/breeze.gif">动图</a></li>
+</ol><footer>默认 7 次绘制、363,966 个三角形。低配设备可先把 density 调到 0.5。　<a href="#top">回目录 ↑</a></footer>
+</article>
+<article id="river">
+<section><h2><b>04</b>河流与浅滩</h2><a href="/river/">实时示例 ↗</a></section>
+<p>河心保留细波，近岸看卵石向泥沙过渡。第三行的顺流起伏默认关闭。</p>
+<a href="/previews/river/review.jpg"><img loading="lazy" width="920" height="786" src="/previews/river/review.jpg" alt="河流与浅滩同机位对照 · 卵石泥沙、岸草与浮叶、可选顺流起伏"></a>
+<ol>
+<li><a href="/previews/river/bed.jpg">卵石泥沙</a><a href="/previews/river/bed.gif">动图</a></li>
+<li><a href="/previews/river/plants.jpg">岸草与浮叶</a><a href="/previews/river/plants.gif">动图</a></li>
+<li><a href="/previews/river/flow.jpg">可选顺流起伏</a><a href="/previews/river/flow.gif">动图</a></li>
+</ol><footer>默认 2 次绘制、28,094 个三角形。近岸卵石主要消耗像素计算。　<a href="#top">回目录 ↑</a></footer>
+</article>
+<article id="coast">
+<section><h2><b>05</b>海岸与海浪</h2><a href="/coast/">实时示例 ↗</a></section>
+<p>看波峰是否遮挡后面的水面，泡沫是否围着礁石进退，船身是否随浪倾斜。</p>
+<a href="/previews/coast/review.jpg"><img loading="lazy" width="920" height="1048" src="/previews/coast/review.jpg" alt="海岸与海浪同机位对照 · 长涌、礁石泡沫、浅海色差、帆船随浪"></a>
+<ol>
+<li><a href="/previews/coast/swell.jpg">长涌</a><a href="/previews/coast/swell.gif">动图</a></li>
+<li><a href="/previews/coast/foam.jpg">礁石泡沫</a><a href="/previews/coast/foam.gif">动图</a></li>
+<li><a href="/previews/coast/shallows.jpg">浅海色差</a><a href="/previews/coast/shallows.gif">动图</a></li>
+<li><a href="/previews/coast/boat.jpg">帆船随浪</a><a href="/previews/coast/boat.gif">动图</a></li>
+</ol><footer>默认 6 次绘制、46,946 个三角形。长涌增加 46,206 个三角形。　<a href="#top">回目录 ↑</a></footer>
+</article>
+<article id="night">
+<section><h2><b>06</b>夜景灯光</h2><a href="/night/">实时示例 ↗</a></section>
+<p>路面亮度从灯下向外渐弱。关掉亮窗后，水面只保留来自桥灯的碎光。</p>
+<a href="/previews/night/review.jpg"><img loading="lazy" width="920" height="786" src="/previews/night/review.jpg" alt="夜景灯光同机位对照 · 路面光池、亮窗联动、河岸灯影"></a>
+<ol>
+<li><a href="/previews/night/pools.jpg">路面光池</a></li>
+<li><a href="/previews/night/windows.jpg">亮窗联动</a><a href="/previews/night/windows.gif">动图</a></li>
+<li><a href="/previews/night/reflections.jpg">河岸灯影</a><a href="/previews/night/reflections.gif">动图</a></li>
+</ol><footer>默认 6 次绘制、4,588 个三角形、5 个点。灯越多，水面逐像素计算越重。　<a href="#top">回目录 ↑</a></footer>
+</article>
+<article id="wildlife">
+<section><h2><b>07</b>鸟类与萤火虫</h2><a href="/wildlife/">实时示例 ↗</a></section>
+<p>停在 1.8 秒检查离水姿态。切到萤火虫机位，从上方观察灯下的留白。</p>
+<a href="/previews/wildlife/review.jpg"><img loading="lazy" width="920" height="786" src="/previews/wildlife/review.jpg" alt="鸟类与萤火虫同机位对照 · 归鸟、白鹭与涟漪、萤火虫"></a>
+<ol>
+<li><a href="/previews/wildlife/flock.jpg">归鸟</a><a href="/previews/wildlife/flock.gif">动图</a></li>
+<li><a href="/previews/wildlife/egret.jpg">白鹭与涟漪</a><a href="/previews/wildlife/egret.gif">动图</a></li>
+<li><a href="/previews/wildlife/flies.jpg">萤火虫</a><a href="/previews/wildlife/flies.gif">动图</a></li>
+</ol><footer>归鸟增加 1 次绘制。白鹭在 1.8 秒时增加 3 次绘制、3,016 个三角形。92 只萤火虫增加 1 次绘制。　<a href="#top">回目录 ↑</a></footer>
+</article>
+</div></body></html>

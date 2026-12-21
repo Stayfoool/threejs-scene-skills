@@ -1,0 +1,4 @@
+interface:
+  display_name: "Three.js 河流与浅滩"
+  short_description: "为 Three.js 场景制作有卵石泥沙、水草浮叶与可选顺流波纹的河道"
+  default_prompt: "请用 $threejs-river 制作浅滩和水草，先用平静波纹，再单独对比顺流起伏。"

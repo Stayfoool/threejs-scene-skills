@@ -2,6 +2,8 @@ import * as T from 'three';
 import { OrbitControls } from '/node_modules/three/examples/jsm/controls/OrbitControls.js';
 import { createTree,species } from '/skills/threejs-trees/assets/trees.js';
 
+import { createGrove } from '/skills/threejs-trees/assets/grove.js';
+
 const $ = selector => document.querySelector(selector);
 const canvas = $('canvas');
 const renderer = new T.WebGLRenderer({canvas,antialias:true});
@@ -22,6 +24,11 @@ sun.shadow.mapSize.set(1536,1536);
 sun.shadow.normalBias = .015;
 sun.shadow.bias = -.00018;
 scene.add(sun,new T.HemisphereLight(0xf6fbff,0xffebdb,1.58));
+const grove = createGrove();
+grove.object.position.z = -16;
+grove.object.visible = false;
+scene.add(grove.object);
+$('#grove').onchange = e => { grove.object.visible = e.target.checked; };
 const camera = new T.PerspectiveCamera(43,1,.025,110);
 const controls = new OrbitControls(camera,canvas);
 controls.maxPolarAngle = Math.PI*.494;

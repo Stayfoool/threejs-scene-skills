@@ -1,4 +1,4 @@
 interface:
   display_name: "Three.js 天空与云层"
-  short_description: "制作夏日轻云与暖橙晚霞，控制分层流动、云形和可选山腰薄雾"
+  short_description: "制作夏日、晚霞、河谷、海岬和蓝调天空，调节流云与山腰薄雾"
   default_prompt: "用 $threejs-sky 给 Three.js 场景加上暖橙晚霞和缓慢移动的云层。"
