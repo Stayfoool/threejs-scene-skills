@@ -45,6 +45,8 @@ mist.update(timeMs / 1000); // 每帧、渲染之前
 
 固定机位、时间和光照，逐项给出 A/B 图。分层流动和薄雾分别用动图展示，测试薄雾时暂停云层。核查背面接缝、近景污染、山形与绘制次数。详见 [参数、复现和排查](references/tuning.md)。报告实际验证范围和仍需适配的渲染路径。
 
-## 灵感与致谢 · Credits
+## 设计与技术参考 · Credits
 
-感谢 [Kevin Ngo](https://x.com/kevin_t_ngo) 的 [What the Water Keeps](https://what-the-water-keeps.vercel.app/)（Vercel）。太阳旁的积云构图、高空羽毛云和云边笔触给了天空篇灵感。
+感谢 [Kevin Ngo](https://x.com/kevin_t_ngo) 创作的 [What the Water Keeps](https://what-the-water-keeps.vercel.app/)。我们观察了作品中的积云构图、高空羽毛云、云边笔触和天空贴图的组织方式。本项目的云图由随附的 Python 脚本生成。本篇基于 Three.js 独立实现。
+
+Inspired by the skies and texture organization in What the Water Keeps. Independently implemented using Three.js.

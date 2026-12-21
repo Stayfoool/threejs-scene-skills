@@ -33,6 +33,8 @@ tree.update(timeMs / 1000, camera);
 3. 固定木质骨架。让叶簇和附属独立叶围绕同一连接点小幅转动，柳条越靠近末梢越柔软。让颜色和阴影通道共享时间与变形函数，透明裁剪阈值一致。
 4. 调参、适配远景或排查问题时读 [references/tuning.md](references/tuning.md)。在用户目标场景中实测。做视觉改进时逐项保留同种子、同机位、同光照和同一时刻的前后对比，风动用同时间轴的循环动图。说明测过的设备或渲染器、适用距离和剩余限制。
 
-## 灵感与致谢 · Credits
+## 设计与技术参考 · Credits
 
-感谢 `@blendi`、`@rehan`、`@pmar` 和 `@nick` 的 [Small Magic](https://patch.gg/games/blendi/small-magic)（Patch）。树木篇从中借鉴了植被的层次、树冠边缘的疏密和枝叶随风轻摆的节奏。
+感谢 `@blendi`、`@rehan`、`@pmar` 和 `@nick` 创作的 [Small Magic](https://patch.gg/games/blendi/small-magic)。我们参考了作品中的植被层次和枝叶动态，也阅读了 [v2.2.1 公开源码镜像](https://github.com/alan313313/small-magic)，研究叶簇布局、树冠受光和远景简化。本篇基于 Three.js 独立实现。
+
+Inspired by and technically informed by Small Magic. Independently implemented using Three.js.

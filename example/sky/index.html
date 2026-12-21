@@ -18,6 +18,7 @@ button[aria-pressed=true],button:hover{color:white;background:#174852}
 label{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-top:1px solid #d7deda}
 input{accent-color:#174852;width:18px;height:18px}select{flex:0 1 96px;font-size:14px}
 @media(max-width:740px){main{display:block}aside{padding:16px}h1{font-size:25px;margin:6px 0}label{padding:8px 0}}
+details{font-size:13px;margin:0 0 12px}summary{cursor:pointer}
 </style>
 <script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
 </head>
@@ -35,7 +36,12 @@ input{accent-color:#174852;width:18px;height:18px}select{flex:0 1 96px;font-size
 <label>播放速度<select id="speed"><option value="1">原速</option><option value="6">6 倍</option><option value="0">暂停</option></select></label>
 <nav><button id="reset">初始机位</button><button id="valley">看山腰</button></nav>
 <p id="hint">正在加载云图…</p>
-<p>灵感来自 Kevin Ngo 的 <a href="https://what-the-water-keeps.vercel.app/" target="_blank" rel="noopener noreferrer" lang="en">What the Water Keeps</a></p>
+<p>设计与技术参考 · Kevin Ngo 的 <a href="https://what-the-water-keeps.vercel.app/" target="_blank" rel="noopener noreferrer" lang="en">What the Water Keeps</a></p>
+<details>
+<summary>参考说明 · Credits</summary>
+<p>我们参考了云层构图、云边笔触和天空贴图的组织方式，使用自己的脚本生成云图。本篇基于 Three.js 独立实现。</p>
+<p lang="en">Inspired by the skies and texture organization in What the Water Keeps. Independently implemented using Three.js.</p>
+</details>
 <a href="/">返回树木图鉴</a>
 </aside>
 </main>

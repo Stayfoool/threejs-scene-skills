@@ -9,12 +9,16 @@
 
 ![同机位预设对比，左侧夏日，右侧晚霞](previews/sky/presets.jpg)
 
-## 灵感与致谢 · Credits
+## 设计与技术参考 · Credits
 
-- 感谢 [Kevin Ngo](https://x.com/kevin_t_ngo) 的 [What the Water Keeps](https://what-the-water-keeps.vercel.app/)（Vercel）。太阳旁的积云构图、高空羽毛云和云边笔触给了天空篇灵感。
-- 感谢 `@blendi`、`@rehan`、`@pmar` 和 `@nick` 的 [Small Magic](https://patch.gg/games/blendi/small-magic)（Patch）。树木篇从中借鉴了植被的层次、树冠边缘的疏密和枝叶随风轻摆的节奏。
+Inspired by and technically informed by Small Magic and What the Water Keeps. Independently implemented using Three.js.
 
-本仓库独立实现了示例与预览，未收录上述作品的代码、美术或截图。仓库的 MIT 许可只适用于本项目发布的原创内容。
+本项目在美术设计与部分技术思路上受到上述作品的启发，基于 Three.js 独立实现。
+
+- **树木**　感谢 `@blendi`、`@rehan`、`@pmar` 和 `@nick` 创作的 [Small Magic](https://patch.gg/games/blendi/small-magic)。我们参考了作品中的植被层次和枝叶动态，也阅读了 [v2.2.1 公开源码镜像](https://github.com/alan313313/small-magic)，研究叶簇布局、树冠受光和远景简化。
+- **天空**　感谢 [Kevin Ngo](https://x.com/kevin_t_ngo) 创作的 [What the Water Keeps](https://what-the-water-keeps.vercel.app/)。我们观察了作品中的积云构图、高空羽毛云、云边笔触和天空贴图的组织方式。本项目的云图由随附的 Python 脚本生成。
+
+本仓库未收录上述作品的代码、美术或截图。仓库的 MIT 许可只适用于本项目发布的原创内容。
 
 ## 第一次运行
 
