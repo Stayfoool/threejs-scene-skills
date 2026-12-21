@@ -1,7 +1,7 @@
 import { chromium } from 'playwright-core';
 import { start } from '../serve.js';
 
-export async function withPage(run) {
+export async function withPage(run, path = '/') {
   const server = await start();
   let browser;
   try {
@@ -16,7 +16,7 @@ export async function withPage(run) {
     page.on('console', msg => {
       if (msg.type()==='error') { errors.push(msg.text()); console.error(msg.text()); }
     });
-    await page.goto('http://127.0.0.1:'+server.address().port+'/?test');
+    await page.goto('http://127.0.0.1:'+server.address().port+path+'?test');
     await page.waitForFunction(() => window.lab !== undefined,null,{timeout:10000});
     await run(page);
     if (errors.length) throw Error(errors.join('\n'));
