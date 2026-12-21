@@ -1,0 +1,9 @@
+{
+  "name": "threejs-scene-skills",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": { "start": "node serve.js", "test": "node tests/check.js" },
+  "dependencies": { "three": "0.180.0" },
+  "devDependencies": { "playwright-core": "1.56.1" }
+}
