@@ -17,7 +17,7 @@ assert.equal(Math.abs(waveAt(32,5,.6).height),0);
 c.dispose();
 
 const ids=['meadow','river','coast','night','wildlife'];
-for(const id of ['trees','sky',...ids]){
+for(const id of ['trees','sky',...ids,'flowers']){
   const base='skills/threejs-'+id+'/';
   assert.equal(readFileSync(base+'LICENSE','utf8').replaceAll('\r',''),readFileSync('LICENSE','utf8').replaceAll('\r',''));
   assert.match(readFileSync(base+'SKILL.md','utf8'),new RegExp('name: threejs-'+id+'\\b'));
@@ -104,15 +104,15 @@ for(const id of ids)await withPage(async page=>{
   if(id==='wildlife'){
     await page.click('a[href="/review/"]');
     await page.waitForSelector('article');
-    assert.equal(await page.locator('article').count(),7);
-    for(const anchor of ['night','river','wildlife']){
+    assert.equal(await page.locator('article').count(),8);
+    for(const anchor of ['night','river','wildlife','flowers']){
       await page.click('nav a[href="#'+anchor+'"]');
       await page.locator('#'+anchor+' img').evaluate(img=>img.decode());
       const bounds=await page.locator('#'+anchor+' h2').boundingBox();
       assert(bounds.y>=0 && bounds.y<450,'review jump '+anchor);
     }
     const routes=await page.locator('section a').evaluateAll(links=>links.map(l=>l.pathname));
-    assert.deepEqual(routes,['/','/sky/',...ids.map(x=>'/'+x+'/')]);
+    assert.deepEqual(routes,['/','/sky/',...ids.map(x=>'/'+x+'/'),'/flowers/']);
     const media=await page.locator('a[href^="/previews/"]').evaluateAll(links=>links.map(l=>l.href));
     for(const url of media){
       const response=await page.request.get(url);

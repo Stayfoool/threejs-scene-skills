@@ -4,6 +4,8 @@ import { pathToFileURL } from 'node:url';
 
 const chapters = ['meadow','river','coast','night','wildlife'];
 const routes = new Set([
+  '/example/flowers/app.js', '/example/flowers/lawn.js',
+  ...['flowers','flower-geometry','blooming'].map(name=>'/skills/threejs-flowers/assets/'+name+'.js'),
   '/example/lab.js', ...chapters.map(id=>'/skills/threejs-'+id+'/assets/'+id+'.js'),
   '/example/sky/app.js', '/example/sky/hills.js',
   ...['sky.js','mist.js','banks.png','accents.png'].map(file=>'/skills/threejs-sky/assets/'+file),
@@ -18,7 +20,7 @@ export function start(port = 0) {
       const path = req.url.split('?')[0];
       const section = path.replace(/\/$/,'');
       const html = section==='' ? 'index' : section==='/sky' ? 'sky/index' :
-        section==='/review' ? 'review' : chapters.some(id=>section==='/'+id) ? 'lab' : null;
+        section==='/flowers' ? 'flowers/index' : section==='/review' ? 'review' : chapters.some(id=>section==='/'+id) ? 'lab' : null;
       const preview = /^\/previews\/(?:[a-z]+\/)?[a-z0-9-]+\.(jpg|gif)$/.exec(path);
       if (!html && !preview && !routes.has(path)) return res.writeHead(404).end();
       try {
@@ -37,6 +39,7 @@ export function start(port = 0) {
 if (pathToFileURL(process.argv[1]).href === import.meta.url) {
   const server = await start(Number(process.env.PORT || 4173));
   console.log('Review  http://127.0.0.1:' + server.address().port + '/review/');
+  console.log('Flowers  http://127.0.0.1:' + server.address().port + '/flowers/');
   console.log('Sky  http://127.0.0.1:' + server.address().port + '/sky/');
   console.log('http://127.0.0.1:' + server.address().port + '/');
 }

@@ -46,6 +46,19 @@ await withPage(async page=>{
       writeFileSync(folder+'/'+key+b+'.png',Buffer.from(png,'base64'));
       (stats[key]??=[]).push(data);
       if (frames && !process.argv.includes('--still')){
+        if(name==='flowers' && key==='trail' && b){
+          const pen=await page.evaluate(({frames,step})=>{
+            const {plants,camera}=window.lab;
+            return Array.from({length:frames},(_,i)=>{
+              const t=i*step,j=plants.findIndex(p=>p.start>=t);
+              if(j<0)return null;
+              const a=plants[Math.max(0,j-1)],b=plants[j],f=j?(t-a.start)/(b.start-a.start):0;
+              const point=camera.position.clone().set(a.x+(b.x-a.x)*f,0,a.z+(b.z-a.z)*f).project(camera);
+              return [Math.round((1+point.x)*208),Math.round((1-point.y)*117)];
+            });
+          },{frames,step});
+          writeFileSync(folder+'/pen.json',JSON.stringify(pen));
+        }
         for(let i=0;i<frames;i++){
           const img=await page.evaluate(time=>{
             const L=window.lab;

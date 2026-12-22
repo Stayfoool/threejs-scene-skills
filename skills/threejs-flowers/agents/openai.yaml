@@ -1,0 +1,4 @@
+interface:
+  display_name: "Three.js 立体花卉与动态生长"
+  short_description: "为 Three.js 场景制作五种立体花卉、可回放的生长动画与指尖花境"
+  default_prompt: "请用 $threejs-flowers 在草地上画一条红白月季花境，让花苞沿指尖轨迹依次绽放。"

@@ -36,7 +36,23 @@ for row,(key,n,step,*_) in enumerate(pairs):
         for j,f in enumerate(frames[::4]):
             colors.paste(f.resize((418,117)),(0,117*j))
         palette=colors.quantize(256)
+        if name=='flowers' and key=='trail': trail_palette=palette
         frames=[f.quantize(palette=palette,dither=Image.Dither.NONE) for f in frames]
         frames[0].save(out/(key+'.gif'),save_all=True,append_images=frames[1:],loop=0,duration=100,optimize=True)
         assert Image.open(out/(key+'.gif')).n_frames==n,key
+if name=='flowers' and '--still' not in sys.argv:
+    # Show just the staggered side at the top of the README. Project the pen
+    # tip from the exact local samples used to start individual plants.
+    points=json.loads((root/'pen.json').read_text())
+    frames=[]
+    for i in range(len(points)):
+        image=read('trail1-',i)
+        if points[i]:
+            x,y=points[i]
+            draw=ImageDraw.Draw(image)
+            draw.ellipse((x-5,y-5,x+5,y+5),outline='#354537',width=2)
+            draw.ellipse((x-4,y-4,x+4,y+4),fill='#fff9ec')
+        frames.append(image.quantize(palette=trail_palette,dither=Image.Dither.NONE))
+    frames[0].save(out/'bloom.gif',save_all=True,append_images=frames[1:],loop=0,
+                   duration=[100]*(len(frames)-1)+[800],optimize=True)
 sheet.save(out/'review.jpg',quality=94,subsampling=0)

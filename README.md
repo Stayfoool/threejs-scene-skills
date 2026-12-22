@@ -11,19 +11,25 @@
 | 05 · [海岸与海浪](skills/threejs-coast/SKILL.md) | [实时示例](http://127.0.0.1:4173/coast/) | 近岸长涌、礁石泡沫、浅海与帆船 |
 | 06 · [夜景灯光](skills/threejs-night/SKILL.md) | [实时示例](http://127.0.0.1:4173/night/) | 街灯光池、亮窗与桥灯对应的河面倒影 |
 | 07 · [鸟类与萤火虫](skills/threejs-wildlife/SKILL.md) | [实时示例](http://127.0.0.1:4173/wildlife/) | 归鸟、白鹭涉水起飞、涟漪与避光萤火虫 |
+| 08 · [立体花卉与动态生长](skills/threejs-flowers/SKILL.md) | [花开的过程](http://127.0.0.1:4173/flowers/) | 五种花型、花苞展开、指尖画花境与整笔撤销 |
 
-启动服务后打开 [七篇场景图鉴](http://127.0.0.1:4173/review/)，可逐项查看对比图、动图与绘制统计。所有示例都用独立生成的布景。
+启动服务后打开 [八篇场景图鉴](http://127.0.0.1:4173/review/)，可逐项查看对比图、动图与绘制统计。所有示例都用独立生成的布景。
+
+[第八篇 · 指尖花境](skills/threejs-flowers/SKILL.md)　沿着笔尖画出的弧线，红白月季依次萌芽、展叶、结苞、绽放。
+
+![红白月季沿曲线依次绽放](previews/flowers/bloom.gif)
 
 ![同机位预设对比，左侧夏日，右侧晚霞](previews/sky/presets.jpg)
 
 ## 设计与技术参考 · Credits
 
-Inspired by and technically informed by Small Magic and What the Water Keeps. Independently implemented using Three.js.
+Inspired by Small Magic and What the Water Keeps. Special thanks to [MJ (@mingjyunhung)](https://x.com/mingjyunhung/status/1995855482171654479) for [VAT Flowers](https://vat-flowers.pages.dev/), which inspired the gesture of drawing a trail of blooming flowers. We also studied the vertex animation approach in [momentchan/r3f-vat](https://github.com/momentchan/r3f-vat). Our flowers use independently written procedural geometry and shaders.
 
 本项目在美术设计与部分技术思路上受到上述作品的启发，基于 Three.js 独立实现。
 
 - **树木**　感谢 `@blendi`、`@rehan`、`@pmar` 和 `@nick` 创作的 [Small Magic](https://patch.gg/games/blendi/small-magic)。我们参考了作品中的植被层次和枝叶动态，也阅读了 [v2.2.1 公开源码镜像](https://github.com/alan313313/small-magic)，研究叶簇布局、树冠受光和远景简化。
 - **天空**　感谢 [Kevin Ngo](https://x.com/kevin_t_ngo) 创作的 [What the Water Keeps](https://what-the-water-keeps.vercel.app/)。我们观察了作品中的积云构图、高空羽毛云、云边笔触和天空贴图的组织方式。本项目的云图由随附的 Python 脚本生成。
+- **花卉**　特别感谢 [MJ（@mingjyunhung）](https://x.com/mingjyunhung/status/1995855482171654479) 创作的 [VAT Flowers](https://vat-flowers.pages.dev/)。沿指尖轨迹开花的交互受到这件作品的启发。我们也研究了 [momentchan/r3f-vat](https://github.com/momentchan/r3f-vat) 的顶点动画思路。本篇用程序化曲面和着色器独立实现，未使用原作的模型、纹理或动画数据。
 
 本仓库未收录上述作品的代码、美术或截图。仓库的 MIT 许可只适用于本项目发布的原创内容。
 
@@ -43,7 +49,9 @@ Windows 如果提示 PowerShell 无法执行 npm.ps1，可以换成 `npm.cmd ci`
 
 ## 在 Codex 里使用
 
-复制需要的整个技能目录到目标项目的 `.agents/skills/` 下。没有该目录时可以新建。以天空为例，确认文件位于 `.agents/skills/threejs-sky/SKILL.md`，保留该技能目录下的全部文件，包括 LICENSE。七个技能可以分别安装。打开目标项目，试试下面的提示词。若技能还未显示，重启 Codex 后再试。
+复制需要的整个技能目录到目标项目的 `.agents/skills/` 下。没有该目录时可以新建。以天空为例，确认文件位于 `.agents/skills/threejs-sky/SKILL.md`，保留该技能目录下的全部文件，包括 LICENSE。八个技能可以分别安装。打开目标项目，试试下面的提示词。若技能还未显示，重启 Codex 后再试。
+
+> 请用 $threejs-flowers 在已有的草坪上做一条能用手指画出来的红白月季花境。让花沿曲线依次生长，避开小路，支持整笔撤销。用俯视和近景展示花瓣层次。
 
 > 请用 $threejs-sky 把现有 Three.js 场景改成暖橙晚霞，保持原有山形，只给远坡加一条缓慢移动的薄雾。分别展示云层流动和薄雾开关的同机位对比。
 
@@ -52,6 +60,41 @@ Windows 如果提示 PowerShell 无法执行 npm.ps1，可以换成 `npm.cmd ci`
 > 请用 $threejs-river 在近岸加入卵石泥沙和成簇的水草。默认保留细波，另给我看顺流起伏开关的动图。
 
 更多安装方式见 [Codex 技能文档](https://developers.openai.com/codex/skills/)。
+
+## 08 · 立体花卉与动态生长
+
+[技能与接入](skills/threejs-flowers/SKILL.md) · [花型拆解](skills/threejs-flowers/references/morphology.md) · [画花与回放](skills/threejs-flowers/references/growth.md) · [移动端调参](skills/threejs-flowers/references/tuning.md) · [同机位总图](previews/flowers/review.jpg)
+
+打开 [花开的过程](http://127.0.0.1:4173/flowers/)，选「指尖花境」在草坪上画一条弧线。松手后换一种花再画，点「撤销一笔」只移除最后一条。切到「花卉图鉴」可绕看月季、绣球、薰衣草、波斯菊和郁金香。「生长过程」可拖动时间轴。「自然花园」可切换流畅模式查看开销。
+
+把 [flowers.js](skills/threejs-flowers/assets/flowers.js)、[flower-geometry.js](skills/threejs-flowers/assets/flower-geometry.js)、[blooming.js](skills/threejs-flowers/assets/blooming.js) 和 [LICENSE](skills/threejs-flowers/LICENSE) 放到同一目录。下面假设场景与相机已经就绪，地面高度为 0。
+
+```js
+import { createFlowers, createStroke } from './flowers.js';
+
+const stroke = createStroke({ colors: ['#df2549', '#fff1da'], delay: .13 });
+for (let i = 0; i <= 60; i++) {
+  const x = i / 12 - 2.5;
+  stroke.extend({ x, z: .8 * Math.sin(x * 1.7) }, 0);
+}
+const bed = createFlowers({ plants: stroke.plants });
+scene.add(bed.object);
+const start = performance.now();
+renderer.setAnimationLoop(ms => {
+  bed.update((ms - start) / 1000, camera);
+  renderer.render(scene, camera);
+});
+```
+
+已有动画循环时只需在渲染前调用 `bed.update`，时间单位为秒。画完后用 `bed.setPlants` 替换列表，退出时调用 `bed.dispose()`。每种花按细节级别合批，同一批可有不同颜色和生长时刻。示例的三丛月季共用一次绘制，含布景整帧 4 次绘制、68,336 个三角形。
+
+| 同机位对比 | A | B |
+| --- | --- | --- |
+| [俯视绣球](previews/flowers/volume.jpg) | 正面图始终朝向镜头 | 小花环绕球冠，顶部遮住枝叶 |
+| [月季生长](previews/flowers/growth.jpg) · [动图](previews/flowers/growth.gif) | 固定盛开 | 从芽长到花 |
+| [指尖花境](previews/flowers/trail.jpg) · [动图](previews/flowers/trail.gif) | 一起生长 | 沿曲线依次生长 |
+| [自然布局](previews/flowers/layout.jpg) | 等距排列 | 改变位置、朝向和尺度 |
+| [几何细节](previews/flowers/detail.jpg) | 强制远景 | 强制近景 |
 
 ## 03 至 07 · 快速试用
 
@@ -202,20 +245,20 @@ renderer.setAnimationLoop(ms => {
 
 ## 测试环境与验证
 
-七篇示例使用 Three.js 0.180.0 的 WebGLRenderer。树木示例还使用 Canvas 2D 与方向光阴影。升级版本时请复测着色器。WebGPU、点光源动态阴影和导出为静态模型需要另做适配。
+八篇示例使用 Three.js 0.180.0 的 WebGLRenderer。树木示例还使用 Canvas 2D 与方向光阴影。升级版本时请复测着色器。WebGPU、点光源动态阴影和导出为静态模型需要另做适配。
 
-执行 `npm test` 可在本机浏览器里检查六种树、远近切换、种子复现、枝干稳定、风动和投影，以及五种天色、云层分速、羽毛云混合量、薄雾范围与几何不变性。其余各篇验证开关差异、暂停重播、帆船高度、白鹭进度、萤火虫避光与页面入口。测试在 Windows 默认调用 Edge，其他平台调用 Chrome，也可通过环境变量 `BROWSER_PATH` 指定本地 Chromium 系浏览器的可执行文件。浏览器仅用于开发测试和预览。
+执行 `npm test` 可在本机浏览器里检查六种树、远近切换、种子复现、枝干稳定、风动和投影，以及五种天色、云层分速、羽毛云混合量、薄雾范围与几何不变性。其余各篇验证开关差异、暂停重播、帆船高度、白鹭进度、萤火虫避光与页面入口。花卉篇另测三档几何、实例合批、时间倒回、鼠标与模拟触控绘制、取消、撤销和流畅模式。测试在 Windows 默认调用 Edge，其他平台调用 Chrome，也可通过环境变量 `BROWSER_PATH` 指定本地 Chromium 系浏览器的可执行文件。浏览器仅用于开发测试和预览。
 
-### 重新采集七篇图鉴
+### 重新采集八篇图鉴
 
-开发时安装上文中的 Python 依赖。依次执行以下命令更新单篇的同机位图和动图，把 `coast` 替换为 `trees`、`sky`、`meadow`、`river`、`night` 或 `wildlife` 可重做对应篇目的新增对照。原有天空图组使用上文的专用脚本。树木篇的原有图组保留，新增采集只重做远林对照。
+开发时安装上文中的 Python 依赖。依次执行以下命令更新单篇的同机位图和动图，把 `coast` 替换为 `trees`、`sky`、`meadow`、`river`、`night`、`wildlife` 或 `flowers` 可重做对应篇目的新增对照。原有天空图组使用上文的专用脚本。树木篇的原有图组保留，新增采集只重做远林对照。
 
 ```sh
 node tests/capture.js coast
 python tests/compose.py coast
 ```
 
-静帧每侧 848 × 477，动图每侧 416 × 234，每秒 10 帧。各组的采样步长见对应模块的 `pairs` 或采集脚本。动图循环会回到开头。以实时示例为准。
+静帧每侧 848 × 477，动图每侧 416 × 234，每秒 10 帧。各组的采样步长见对应模块的 `pairs` 或采集脚本。花卉篇还会生成首页单幅动图，白点按花丛的萌芽位置投影，末帧停留 0.8 秒。动图循环会回到开头。以实时示例为准。
 
 ## 授权与后续
 

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>花开的过程 · Three.js 场景图鉴 08</title><link rel="icon" href="data:,">
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f9f7ee;color:#1b4439;font:15px/1.6 system-ui,sans-serif}
+main{display:grid;grid-template-columns:clamp(328px,30vw,405px) 1fr;min-height:100dvh}
+aside{display:flex;flex-direction:column;justify-content:center;padding:32px clamp(20px,2.8vw,44px);gap:26px}
+a{color:inherit;text-underline-offset:4px}small{font-size:11px;letter-spacing:.16em;font-weight:650}
+h1,h2,p,figure{margin:0}h1{font:600 clamp(34px,3.4vw,48px)/1.45 'Songti SC',SimSun,serif;letter-spacing:.05em}
+header a{text-decoration:none}p{color:#526c60}#hint{min-height:3.3em;font-size:14px}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+button{font:inherit;background:transparent;color:inherit;border-radius:9px;border:1px solid #bdcabe;padding:9px 11px;cursor:pointer}
+button[aria-pressed=true]{background:#235847;border-color:#235847;color:white}
+button:hover{box-shadow:0 0 0 2px #abc1ae}button:disabled{opacity:.45;cursor:auto}
+nav span{font:italic 16px Georgia,serif;margin-right:9px;opacity:.74}
+#picker{display:flex;justify-content:space-between;gap:2px;margin:9px -5px 0}
+#picker button{border:0;font-size:13px;padding:6px 4px;flex:1;white-space:nowrap}
+i{display:block;width:19px;height:19px;background:var(--color);border-radius:60% 40% 60% 40%;transform:rotate(-25deg);margin:4px auto 7px;box-shadow:inset -3px -4px 6px #28200a25}
+section{border-top:1px solid #c7d1c3;padding-top:14px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:9px}
+label,button,input{touch-action:manipulation}input{accent-color:#24614a;cursor:pointer}
+input[type=range]{min-width:70px;width:100%;margin:14px 0}
+#clock{font:italic 17px Georgia,serif;font-variant-numeric:tabular-nums}
+#actions{display:flex;gap:7px}#actions button{padding:6px 10px;font-size:14px;flex:1}
+footer{font-size:12px;color:#547268}footer a{white-space:nowrap}
+figure{position:sticky;top:0;height:100dvh;background:#173c30;overflow:hidden;color:white}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}canvas.paint{cursor:crosshair}
+figure .row,figcaption{position:absolute;left:24px;right:24px;pointer-events:none;text-shadow:0 1px 6px #173c30}
+figure .row{bottom:21px;font-size:13px}figcaption{top:23px;display:flex;align-items:baseline;gap:10px}
+h2{font-size:24px;font-weight:500}em{font:italic 18px Georgia,serif;color:#f8e9b9}
+#home{pointer-events:auto;border-color:#f9f7ee70;background:#143728a8;padding:6px 12px}
+[hidden]{display:none!important}
+@media(max-width:740px){
+  main{display:flex;flex-direction:column}
+  figure{order:-1;height:clamp(285px,calc(100dvh - 344px),67dvh);position:relative}
+  aside{padding:12px 15px;gap:10px}h1,header small{display:none}
+  header a:before{content:'‹ 八篇图鉴';font-weight:650;white-space:nowrap}
+  header{display:flex;align-items:center;gap:14px}#hint{font-size:12px;min-height:auto}
+  nav{grid-template-columns:repeat(4,1fr);gap:4px}nav span{display:none}
+  nav button{padding:7px 0;font-size:13px;white-space:nowrap}
+  #picker{margin:2px 0 0}#picker button{padding:5px 3px}i{display:inline-block;width:10px;height:10px;margin:0 4px 0 0}
+  figure .row,figcaption{left:14px;right:14px}figcaption{top:12px}figure .row{bottom:12px;font-size:12px}
+  h2{font-size:20px}section{padding-top:6px}input[type=range]{margin:9px 0}
+  footer{font-size:11px}#actions button{padding:5px 8px}
+}
+</style>
+</head>
+<body>
+<main>
+<aside>
+<header><a href="/review/#flowers"><small>‹ THREE.JS　 /　08　场景图鉴</small></a>
+<h1>花开的过程</h1><p id="hint"></p></header>
+<nav aria-label="演示场景">
+<button data-mode="atlas"><span>01</span>花卉图鉴</button><button data-mode="grow"><span>02</span>生长过程</button>
+<button data-mode="paint"><span>03</span>指尖花境</button><button data-mode="garden"><span>04</span>自然花园</button>
+</nav>
+<div><div class="row"><b id="group">选择花卉</b><label><input id="low" type="checkbox"> 流畅模式</label></div>
+<div id="picker" role="group" aria-label="花卉种类"></div></div>
+<section id="timebox">
+<div class="row"><b id="stage">盛开</b><span id="clock"></span></div>
+<input type="range" id="time" min="0" max="3.5" step=".01" value="3.5" aria-label="生长时间">
+<div id="actions"><button id="pause">暂停</button><button id="replay">重新生长</button><button id="undo">撤销一笔</button><button id="clear">清空</button></div>
+</section>
+<footer>交互灵感来自 <a href="https://x.com/mingjyunhung" target="_blank" rel="noopener">MJ</a> 的 <a href="https://vat-flowers.pages.dev/" target="_blank" rel="noopener">VAT Flowers</a> · <a href="https://github.com/momentchan/r3f-vat" target="_blank" rel="noopener">r3f-vat</a><br>本例用程序化几何与着色器独立实现。</footer>
+</aside>
+<figure><canvas aria-label="三维花卉预览"></canvas>
+<figcaption><h2></h2><em></em></figcaption>
+<div class="row"><output></output><button id="home">复位视角</button></div>
+</figure>
+</main>
+<script type="module" src="/example/flowers/app.js"></script>
+</body></html>
