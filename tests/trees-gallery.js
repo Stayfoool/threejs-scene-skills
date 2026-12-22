@@ -23,10 +23,8 @@ await withPage(async page=>{
     for(const type of Object.keys(species)){
       const season=type==='cherry'?'spring':['maple','ginkgo'].includes(type)?'autumn':'summer';
       shoot(type,type,season);
-      if(['willow','maple','cherry','ginkgo'].includes(type)){
-        shoot(type+'-tips',type,season,'tips');
-        shoot(type+'-side',type,season,'side');
-      }
+      shoot(type+'-tips',type,season,'tips');
+      shoot(type+'-side',type,season,'side');
     }
     for(const season of ['spring','summer','autumn','winter'])shoot(season,'cherry',season);
     for(const [i,bloom] of [0,.52,1].entries())shoot('bloom'+i,'cherry','spring','tips',{bloom});

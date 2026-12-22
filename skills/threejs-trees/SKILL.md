@@ -32,7 +32,7 @@ function tick(timeMs) {
 ## 按需求选择
 
 1. **先认树种，再定姿态。** 用 [树种图鉴](references/species.md) 选叶形、花期和分枝习性。用 [树形设计](references/tree-forms.md) 决定主干、偏冠与成熟度。需要个体差异时换 `seed`，移栽与换季沿用原种子。四季和开花程度是创建参数。
-2. **树冠成团或侧看像纸。** 先用 `tree.setSkeleton(true)` 看主干和空隙，恢复后在同一枝头检查正面、侧面与仰视。对照 [叶片与花朵](references/foliage.md) 检查叶序、折面、枝叶连接及近景替换。春樱以 `bloom` 设定开花程度，花境绘制交给花卉篇。
+2. **树冠成团或侧看像纸。** 先用 `tree.setSkeleton(true)` 看主干和空隙，恢复后在同一枝头检查正面、侧面与仰视。对照 [叶片与花朵](references/foliage.md) 检查同枝相邻三片叶的实际夹角、折面、枝叶连接及近景替换。逐档确认每个叶面只承载一片叶。春樱以 `bloom` 设定开花程度，花境绘制交给花卉篇。
 3. **近远切换或成片布置。** 查看 [调参与性能](references/tuning.md)。多树可用 `updateTrees(trees, seconds, camera, 2)` 统一分配近景。远处整片林带可单独复制 [grove.js](assets/grove.js)，使用 `createGrove()`、`scene.add(grove.object)`、`grove.dispose()`。
 
 ## 交付检查

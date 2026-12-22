@@ -15,6 +15,38 @@ await withPage(async page=>{
     const mesh=(tree,name)=>tree.object.getObjectByName(name);
     const xyz=(tree,name)=>mesh(tree,name).geometry.attributes.position.array;
     const same=(a,b)=>a.length===b.length&&a.every((x,i)=>x===b[i]);
+    const {Vector3}=await import('three');
+    // Recover the actual plane through the midrib and the average transverse edge.
+    // A bright canopy can still hide a whole flat spray, so group by shoot pivot.
+    function inspectLeaves(m,close){
+      const {position,uv,hinge}=m.geometry.attributes;
+      const bins=new Set(), step=close?6:4;
+      const at=i=>new Vector3().fromBufferAttribute(position,i);
+      let count=0,groups=0,previous,recent=[],maxDot=0;
+      for(let i=0;i<position.count;i+=step){
+        if(!close&&uv.getX(i)<.1)continue; // twig in the white atlas strip
+        const pivot=new Vector3().fromBufferAttribute(hinge,i);
+        if(!previous?.equals(pivot)){
+          previous=pivot;
+          recent=[];
+          groups++;
+        }
+        const axis=at(i+(close?1:3)).sub(at(i));
+        const across=close?at(i+4).sub(at(i+2)).add(at(i+5).sub(at(i+3))):at(i+1).sub(at(i));
+        const normal=axis.cross(across).normalize();
+        check(normal.lengthSq()>.99,'zero area');
+        if(close)check(Math.abs(normal.dot(at(i+2).sub(at(i))))>1e-7,'missing fold');
+        for(const n of recent)maxDot=Math.max(maxDot,Math.abs(normal.dot(n)));
+        recent.push(normal);
+        if(recent.length>2)recent.shift();
+        bins.add(normal.toArray().map(x=>Math.round(4*x)).join('/'));
+        count++;
+      }
+      check(groups>0&&count>=groups*3,'expected individual leaves on each shoot');
+      check(maxDot<.901,'parallel neighbours '+m.parent.name+' '+m.name+' '+maxDot);
+      check(bins.size>90,'parallel canopy');
+      return [count,groups,Math.acos(maxDot)*180/Math.PI];
+    }
     const stats={};
     check(Object.keys(species).length===9,'species');
     for(const type in species){
@@ -25,7 +57,8 @@ await withPage(async page=>{
         check(!wood||same(wood,trunk),'scaffold changed '+type);
         wood=trunk;
         const bare=season==='winter'&&!['camphor','pine','shrub'].includes(type);
-        check(!!mesh(tree,'crown')!==bare,'phenology '+type);
+        check(!mesh(tree,'crown')&&!mesh(tree,'fine'),'near has coarse overlays '+type);
+        check(!!mesh(tree,'blades')!==bare && mesh(tree,'stems')?.visible,'phenology '+type);
         if(bare)check(!mesh(tree,'blades'),'winter leaves');
         for(const m of tree.object.children){
           const g=m.geometry;
@@ -33,19 +66,9 @@ await withPage(async page=>{
             check(a.count===g.attributes.position.count&&a.array.every(Number.isFinite),'invalid '+type);
           check(g.index.array.every(i=>i<g.attributes.position.count),'bad index');
         }
-        if(['maple','cherry','willow','ginkgo'].includes(type)&&season==='summer'){
-          const data=xyz(tree,'blades'),bins=new Set();
-          // Each blade has two triangles per side. Test actual positions, not shading normals.
-          for(let i=0;i<data.length;i+=18){
-            const delta=k=>[0,1,2].map(j=>data[i+k+j]-data[i+j]);
-            const [x,y,z]=delta(3),[u,v,w]=delta(6),right=delta(12);
-            const n=[y*w-z*v,z*u-x*w,x*v-y*u];
-            const length=Math.hypot(...n);
-            check(Math.abs(n.reduce((sum,a,k)=>sum+a*right[k],0))>1e-11,'flat blade');
-            bins.add(n.map(x=>Math.round(4*x/length)).join('/'));
-          }
-          check(bins.size>90,'parallel leaves');
-          stats[type]=[data.length/18,bins.size];
+        if(season==='summer'){
+          const data=xyz(tree,'blades');
+          stats[type]=inspectLeaves(mesh(tree,'blades'),true);
           tree.object.position.set(3,0,-2);
           tree.setSkeleton(true);tree.update(1);
           check(tree.object.children.filter(m=>m.visible).length===1,'skeleton');
@@ -54,6 +77,15 @@ await withPage(async page=>{
         }
         tree.dispose();
       }
+    }
+    for(const type in species){
+      const tree=createTree({type,detail:'auto',seed:23});
+      inspectLeaves(mesh(tree,'crown'),false);
+      inspectLeaves(mesh(tree,'fine'),false);
+      tree.update(0);
+      inspectLeaves(mesh(tree,'blades'),true);
+      check(!mesh(tree,'crown').visible&&!mesh(tree,'fine').visible,'double foliage');
+      tree.dispose();
     }
     const poses=new Set();
     for(const form in forms){
@@ -92,7 +124,7 @@ await withPage(async page=>{
     check(!renderer.getContext().getError(),'WebGL');
     return stats;
   });
-  console.log('Independent leaves / direction bins',stats);
+  console.log('Leaves / shoots / minimum local angle (degrees)',stats);
   await page.setViewportSize({width:390,height:844});
   await page.goto(new URL('/',page.url()).href);
   await page.getByRole('button',{name:'樱花'}).click();

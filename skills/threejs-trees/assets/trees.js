@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { species, profiles } from './species.js';
 import { grow, forms } from './architecture.js';
 import { appearance, seasons } from './seasonal.js';
-import { makeSprig, singleMap, populateLeaves, detailShoot } from './foliage.js';
+import { singleMap, detailShoot } from './foliage.js';
 
 const vec = (...args) => new THREE.Vector3(...args);
 const up = vec(0, 1, 0);
@@ -121,12 +121,17 @@ export function createTree({
   const look=appearance(type,season,bloom);
   const options={type,seed,form,age,curvature,density,arch,look};
   const shrub=type==='shrub', conifer=profiles[type].needle;
-  const replace=!!profiles[type].leaf&&!look.bare;
+  const replace=!look.bare;
   const layers={wood:new Surface(),crown:new Surface(),fine:new Surface(),blades:new Surface(),stems:new Surface()};
-  const emit=populateLeaves(options,layers), shoots=[];
+  const shoots=[];
   let focus,score=-Infinity;
   grow(layers.wood,options,node=>{
-    emit(node);
+    if(look.bare){
+      if(type==='willow'||node.k%3===0)detailShoot(node,options,layers.blades,layers.stems);
+    }else if(detail!=='near'&&(detail!=='far'||!node.fine)){
+      const layer=node.fine?layers.fine:layers.crown;
+      detailShoot(node,options,layer,layer,false);
+    }
     if(replace && (detail==='near'||detail==='auto'))shoots.push(node);
     // A forward-facing shoot near the middle of the crown for the example's orbit target.
     const p=node.anchor.clone().addScaledVector(node.axis,node.length*.63);
@@ -148,10 +153,9 @@ export function createTree({
   const materials=new Map();
   function attach(name,data){
     if(!data.faces.length)return;
-    const key=name==='fine'?'crown':name;
+    const key=name==='fine'||(name==='blades'&&!look.flowers)?'crown':name;
     if(!materials.has(key)){
-      const map=key==='crown'?makeSprig(type,look):
-        key==='blades'&&replace&&!look.flowers?singleMap(type,look):null;
+      const map=key==='crown'?singleMap(type,look):null;
       const cutout=map?{map,alphaTest:.31}:{};
       const surface=new THREE.MeshLambertMaterial({side:THREE.DoubleSide,vertexColors:true,...cutout,alphaToCoverage:!!map});
       let depth;
@@ -170,11 +174,7 @@ export function createTree({
     mesh.receiveShadow=name==='wood';
     object.add(mesh);
   }
-  for(const [name,data] of Object.entries(layers)){
-    if(detail==='far'&&name==='fine')continue;
-    if(name==='blades'&&detail!=='near'&&detail!=='auto')continue;
-    attach(name,data);
-  }
+  for(const [name,data] of Object.entries(layers))attach(name,data);
   function makeDetail(){
     const blades=new Surface(),stems=new Surface();
     for(const node of shoots)detailShoot(node,options,blades,stems);

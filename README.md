@@ -211,6 +211,8 @@ python tests/compose-sky.py
 
 ![整树和同一枝头的两个角度](previews/trees/details.jpg)
 
+[樟树、榉树、水杉、松树和灌木的枝头与侧面](previews/trees/branches.jpg) · 观察樟树的三出脉、榉树的锯齿叶缘、水杉的成对羽叶、松树的针叶束与灌木的交错侧梢。
+
 [同一棵樱树的四季](previews/trees/seasons.jpg) · [花苞、初开与盛开](previews/trees/stages.jpg) · [同种子红枫的六种姿态](previews/trees/forms.jpg)
 
 ### 直接用代码种树
@@ -233,7 +235,7 @@ renderer.setAnimationLoop(ms => {
 
 - 原有 `createTree()` 调用和 `species` 名称表保留，新增 `forms` 和 `seasons`。树种决定叶形与习性，树形调节个体姿态。换季请保留种子及变换，替换树实例。树根默认在原点。用 `tree.object.position.set(x, y, z)` 落到地面，用 `tree.setWind(0)` 停风。
 - 打开渲染器阴影、方向光投影和地面接影，调整阴影相机覆盖树与投影。完整设置见 [示例入口](example/app.js)。离开场景时调用 `tree.dispose()`。
-- 以相机到树根的距离切换细节。默认 12 单位内，红枫、银杏、樱花、垂柳用独立枝叶替换叶簇，樟树和榉树补充独立折面叶片。图鉴的近景阈值设为 18。24 单位外隐藏额外叶簇，40 单位外关闭投影。开关直接切换，缓慢跨越阈值时可能看见细节跳变。
+- 以相机到树根的距离切换细节。九种树在所有档位都逐片定向，同枝连续三片叶的叶面相互错开。默认 12 单位内生成折面叶或立体花，图鉴的近景阈值设为 18。中远景每片叶简化为一个四边形，24 单位外隐藏细梢，40 单位外关闭投影。开关直接切换，缓慢跨越阈值时可能看见细节跳变。
 - 多树场景可用 `updateTrees(trees, seconds, camera, 2)` 统一限制自动近景数量。固定档位仍由调用者决定。
 - 旧项目若只想分发一个树木模块，可用已有的 esbuild 在仓库根目录执行 `esbuild skills/threejs-trees/assets/trees.js --bundle --format=esm --external:three --outfile=build/trees.js`。将生成文件连同许可复制到目标项目，沿用原导入路径。独立远林另取 `grove.js`。
 
@@ -248,9 +250,9 @@ renderer.setAnimationLoop(ms => {
 | [春樱开放](previews/trees/blossom.jpg) | bloom 从 0 到 1 | 五瓣从同一花托展开 |
 | [樱树骨架](previews/trees/skeleton.jpg) | 隐藏到显示花冠 | 观察主枝留白与开花位置 |
 | [渐细分叉](previews/wood.jpg) | curvature 从 0 到 1，暂时隐藏叶子 | 看子枝如何沿主干长出，低处分叉留有空隙 |
-| [树冠受光](previews/normals.jpg) | blend 从 0 到 0.63 | 看小叶簇如何合成有体积的树冠 |
+| [树冠受光](previews/normals.jpg) | blend 从 0 到 0.63 | 看单叶受光如何向整冠方向过渡 |
 | [冷暖分层](previews/tones.jpg) | tones 从 0 到 1 | 看树顶偏暖，底部偏青，亮色不跟随镜头 |
-| [内部遮光](previews/shade.jpg) | cover 从 0 到 0.72 | 看相互遮挡的叶簇如何变暗 |
+| [内部遮光](previews/shade.jpg) | cover 从 0 到 0.72 | 看相互遮挡的枝叶如何变暗 |
 | [近看独立叶](previews/leaves.jpg) | 中景切近景 | 看树冠边缘的叶片折面 |
 | [远近细节](previews/lod.jpg) | 固定远景切固定近景 | 比较外轮廓，留意稀疏的缝隙 |
 | [柳条弧线](previews/willow.jpg) | arch 从 0 到 1 | 从枝端向外拱起，再一路垂到梢端 |
@@ -269,7 +271,7 @@ renderer.setAnimationLoop(ms => {
 
 八篇示例使用 Three.js 0.180.0 的 WebGLRenderer。树木示例还使用 Canvas 2D 与方向光阴影。升级版本时请复测着色器。WebGPU、点光源动态阴影和导出为静态模型需要另做适配。
 
-执行 `npm test` 可在本机浏览器里检查九种树、十一种姿态、换季骨架、叶面方向、近景预算、远近切换、种子复现、枝干稳定、风动和投影，以及五种天色、云层分速、羽毛云混合量、薄雾范围与几何不变性。其余各篇验证开关差异、暂停重播、帆船高度、白鹭进度、萤火虫避光与页面入口。花卉篇另测三档几何、实例合批、时间倒回、鼠标与模拟触控绘制、取消、撤销和流畅模式。测试在 Windows 默认调用 Edge，其他平台调用 Chrome，也可通过环境变量 `BROWSER_PATH` 指定本地 Chromium 系浏览器的可执行文件。浏览器仅用于开发测试和预览。
+执行 `npm test` 可在本机浏览器里检查九种树、十一种姿态、换季骨架、同枝相邻叶面的夹角、近景预算、远近切换、种子复现、枝干稳定、风动和投影，以及五种天色、云层分速、羽毛云混合量、薄雾范围与几何不变性。其余各篇验证开关差异、暂停重播、帆船高度、白鹭进度、萤火虫避光与页面入口。花卉篇另测三档几何、实例合批、时间倒回、鼠标与模拟触控绘制、取消、撤销和流畅模式。测试在 Windows 默认调用 Edge，其他平台调用 Chrome，也可通过环境变量 `BROWSER_PATH` 指定本地 Chromium 系浏览器的可执行文件。浏览器仅用于开发测试和预览。
 
 ### 重新采集八篇图鉴
 

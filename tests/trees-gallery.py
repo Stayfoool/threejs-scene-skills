@@ -22,4 +22,5 @@ sheet('species',[key+':'+key for key in 'camphor zelkova redwood pine shrub will
 sheet('forms',[key+':'+key for key in 'upright spreading waterside multi windswept ancient'.split()],3)
 sheet('seasons',[key+':'+key for key in 'spring summer autumn winter'.split()],2,620)
 sheet('details',[key+suffix for key in ['maple','ginkgo','cherry','willow'] for suffix in [':'+key,'-tips','-side']],3)
+sheet('branches',[key+suffix for key in ['camphor','zelkova','redwood','pine','shrub'] for suffix in [':'+key,'-tips','-side']],3)
 sheet('stages',['bloom0:0%','bloom1:52%','bloom2:100%'],3)
