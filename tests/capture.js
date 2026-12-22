@@ -15,8 +15,28 @@ await withPage(async page=>{
         L.controls.target.set(0,3,0);
         L.controls.update();
       };
-      L.choose=(key,b)=>{document.querySelector('#grove').checked=b;document.querySelector('#grove').dispatchEvent(new Event('change'));};
-      return [['grove',0,0]];
+      L.choose=(key,b)=>{
+        const grove=document.querySelector('#grove');
+        grove.checked=key==='grove'&&b;
+        grove.dispatchEvent(new Event('change'));
+        if(key==='grove')return;
+        const options={
+          fold:{type:'maple',season:'autumn',detail:b?'near':'mid'},
+          season:{type:'ginkgo',season:b?'autumn':'summer',detail:'near'},
+          blossom:{type:'cherry',season:'spring',bloom:b?1:0,detail:'near'},
+          skeleton:{type:'cherry',season:'spring',detail:'near'},
+          willow:{type:'willow',wind:b?1.5:0,detail:'near'}
+        }[key];
+        const tree=L.plant(options);
+        tree.setSkeleton(key==='skeleton'&&!b);
+        if(key==='fold'||key==='blossom')L.frame(key==='fold'?'side':'tips');
+        else {
+          const ginkgo=key==='season';
+          L.camera.position.set(1,4.7,ginkgo?13:11.3);
+          L.controls.target.set(0,ginkgo?3.7:3.1,0);L.controls.update();
+        }
+      };
+      return [['grove',0,0],['fold',0,0],['season',0,0],['blossom',0,0],['skeleton',0,0],['willow',40,.1]];
     }
     if(name==='sky'){
       L.aim=()=>L.view(.258,0,40);

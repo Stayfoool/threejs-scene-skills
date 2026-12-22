@@ -9,7 +9,8 @@ const routes = new Set([
   '/example/lab.js', ...chapters.map(id=>'/skills/threejs-'+id+'/assets/'+id+'.js'),
   '/example/sky/app.js', '/example/sky/hills.js',
   ...['sky.js','mist.js','banks.png','accents.png'].map(file=>'/skills/threejs-sky/assets/'+file),
-  '/skills/threejs-trees/assets/grove.js', '/example/app.js', '/skills/threejs-trees/assets/trees.js',
+  '/example/app.js',
+  ...['trees','species','architecture','foliage','seasonal','grove'].map(name=>'/skills/threejs-trees/assets/'+name+'.js'),
   '/node_modules/three/build/three.module.js', '/node_modules/three/build/three.core.js',
   '/node_modules/three/examples/jsm/controls/OrbitControls.js'
 ]);

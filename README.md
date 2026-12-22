@@ -4,7 +4,7 @@
 
 | 篇目 | 本机示例（先启动服务） | 说明 |
 | --- | --- | --- |
-| 01 · [风格化树木](skills/threejs-trees/SKILL.md) | [树木图鉴](http://127.0.0.1:4173/) | 六种树、叶簇微风、同步树影、远近细节 |
+| 01 · [风格化树木](skills/threejs-trees/SKILL.md) | [树木图鉴](http://127.0.0.1:4173/) | 九种树、十一种姿态、四季与花苞、枝头侧看和风动树影 |
 | 02 · [天空与云层](skills/threejs-sky/SKILL.md) | [观云台](http://127.0.0.1:4173/sky/) | 五种天色、分层流云和可选山腰薄雾 |
 | 03 · [草地与道路](skills/threejs-meadow/SKILL.md) | [实时示例](http://127.0.0.1:4173/meadow/) | 草土衔接、疏密、野菊、狗尾巴草与稻浪 |
 | 04 · [河流与浅滩](skills/threejs-river/SKILL.md) | [实时示例](http://127.0.0.1:4173/river/) | 卵石泥沙、水草浮叶与可选顺流起伏 |
@@ -25,9 +25,12 @@
 
 Inspired by Small Magic and What the Water Keeps. Special thanks to [MJ (@mingjyunhung)](https://x.com/mingjyunhung/status/1995855482171654479) for [VAT Flowers](https://vat-flowers.pages.dev/), which inspired the gesture of drawing a trail of blooming flowers. We also studied the vertex animation approach in [momentchan/r3f-vat](https://github.com/momentchan/r3f-vat). Our flowers use independently written procedural geometry and shaders.
 
+Special thanks to AMIX and Haruki Tominaga for [FABOTANIC](https://amix-design.com/tl/fab-botanic/lang_en/). Its exploration of plant forms and seasonal variation inspired our tree presets and close-up foliage studies. We implemented the geometry and textures independently in Three.js.
+
 本项目在美术设计与部分技术思路上受到上述作品的启发，基于 Three.js 独立实现。
 
 - **树木**　感谢 `@blendi`、`@rehan`、`@pmar` 和 `@nick` 创作的 [Small Magic](https://patch.gg/games/blendi/small-magic)。我们参考了作品中的植被层次和枝叶动态，也阅读了 [v2.2.1 公开源码镜像](https://github.com/alan313313/small-magic)，研究叶簇布局、树冠受光和远景简化。
+- **树形与叶片**　感谢 AMIX · Haruki Tominaga 的 [FABOTANIC](https://amix-design.com/tl/fab-botanic/lang_en/)。它对树种差异、分枝姿态、叶片形态与季节变化的呈现，启发了本篇的树形预设和枝头观察设计。树木几何与纹理由本仓库的程序独立生成。
 - **天空**　感谢 [Kevin Ngo](https://x.com/kevin_t_ngo) 创作的 [What the Water Keeps](https://what-the-water-keeps.vercel.app/)。我们观察了作品中的积云构图、高空羽毛云、云边笔触和天空贴图的组织方式。本项目的云图由随附的 Python 脚本生成。
 - **花卉**　特别感谢 [MJ（@mingjyunhung）](https://x.com/mingjyunhung/status/1995855482171654479) 创作的 [VAT Flowers](https://vat-flowers.pages.dev/)。沿指尖轨迹开花的交互受到这件作品的启发。我们也研究了 [momentchan/r3f-vat](https://github.com/momentchan/r3f-vat) 的顶点动画思路。本篇用程序化曲面和着色器独立实现，未使用原作的模型、纹理或动画数据。
 
@@ -43,7 +46,7 @@ npm ci
 npm start
 ```
 
-3. 用支持 WebGL 2 的浏览器打开表格中的本机示例。观云台可以拖动环顾、暂停时间、逐项开关效果。点「看山腰」会开启薄雾并切换到近一些的机位。树木图鉴可以旋转、缩放和更换随机种子。终端按 Ctrl+C 关闭服务。
+3. 用支持 WebGL 2 的浏览器打开表格中的本机示例。观云台可以拖动环顾、暂停时间、逐项开关效果。点「看山腰」会开启薄雾并切换到近一些的机位。树木图鉴可以环绕、缩放、切换四季和树形。选「樱花」「春」「枝头」可调花苞开放程度。终端按 Ctrl+C 关闭服务。
 
 Windows 如果提示 PowerShell 无法执行 npm.ps1，可以换成 `npm.cmd ci` 和 `npm.cmd start`。直接双击 HTML 会缺少模块路径，请使用上面的本机服务。
 
@@ -54,6 +57,8 @@ Windows 如果提示 PowerShell 无法执行 npm.ps1，可以换成 `npm.cmd ci`
 > 请用 $threejs-flowers 在已有的草坪上做一条能用手指画出来的红白月季花境。让花沿曲线依次生长，避开小路，支持整笔撤销。用俯视和近景展示花瓣层次。
 
 > 请用 $threejs-sky 把现有 Three.js 场景改成暖橙晚霞，保持原有山形，只给远坡加一条缓慢移动的薄雾。分别展示云层流动和薄雾开关的同机位对比。
+
+> 请用 $threejs-trees 在池边种一棵向水面倾斜的红枫。保持种子和树形不变，分别展示秋叶和冬枝，再从侧面检查叶片的折面和朝向。
 
 > 请用 $threejs-trees 在现有的 Three.js 场景里种一棵 6 米左右的垂柳。枝干固定，让柳梢和地面树影一起随微风摆动。给我看无风与微风的同机位动图。
 
@@ -198,16 +203,27 @@ python tests/compose-sky.py
 
 ## 01 · 风格化树木
 
-![六种树的独立渲染，灌木拉近展示](previews/gallery.jpg)
+[树木技能](skills/threejs-trees/SKILL.md) · [树种图鉴](skills/threejs-trees/references/species.md) · [树形设计](skills/threejs-trees/references/tree-forms.md) · [枝叶与花瓣](skills/threejs-trees/references/foliage.md) · [预算与性能](skills/threejs-trees/references/tuning.md)
+
+![九种程序化树木，按各自树冠取景](previews/trees/species.jpg)
+
+打开[树木图鉴](http://127.0.0.1:4173/)，先选树种和季节，再点「枝头」或「侧看」。下图从上到下为秋日红枫、秋日银杏、春日樱花和夏日垂柳，三列分别展示整树、枝头和同枝侧面。
+
+![整树和同一枝头的两个角度](previews/trees/details.jpg)
+
+[同一棵樱树的四季](previews/trees/seasons.jpg) · [花苞、初开与盛开](previews/trees/stages.jpg) · [同种子红枫的六种姿态](previews/trees/forms.jpg)
 
 ### 直接用代码种树
 
-已经有 Three.js 浏览器项目时，复制 [trees.js](skills/threejs-trees/assets/trees.js) 和 [授权文件](skills/threejs-trees/LICENSE) 到项目中。下面假设入口与模块同目录，场景、相机和渲染器已建好。若已有动画循环，只需把更新语句放在原有渲染调用前。
+已经有 Three.js 浏览器项目时，复制 [assets 目录](skills/threejs-trees/assets) 中相邻的五个模块（trees、species、architecture、foliage、seasonal）和 [授权文件](skills/threejs-trees/LICENSE) 到项目中。下面假设入口与模块同目录，场景、相机和渲染器已建好。若已有动画循环，只需把更新语句放在原有渲染调用前。
 
 ```js
 import { createTree } from './trees.js';
 
-const tree = createTree({ type: 'camphor', height: 6, seed: 23, wind: 1 });
+const tree = createTree({
+  type: 'maple', form: 'waterside', height: 6,
+  age: 0.85, season: 'autumn', seed: 42, wind: 1
+});
 scene.add(tree.object);
 renderer.setAnimationLoop(ms => {
   tree.update(ms / 1000, camera);
@@ -215,9 +231,11 @@ renderer.setAnimationLoop(ms => {
 });
 ```
 
-- 将 `type` 换成 `zelkova`、`redwood`、`pine`、`shrub` 或 `willow` 即可切换造型。树根默认在原点。用 `tree.object.position.set(x, y, z)` 落到地面，用 `tree.setWind(0)` 停风。
+- 原有 `createTree()` 调用和 `species` 名称表保留，新增 `forms` 和 `seasons`。树种决定叶形与习性，树形调节个体姿态。换季请保留种子及变换，替换树实例。树根默认在原点。用 `tree.object.position.set(x, y, z)` 落到地面，用 `tree.setWind(0)` 停风。
 - 打开渲染器阴影、方向光投影和地面接影，调整阴影相机覆盖树与投影。完整设置见 [示例入口](example/app.js)。离开场景时调用 `tree.dispose()`。
-- 默认以相机到树根的距离切换细节。樟树和榉树在 12 单位内显示独立折面叶片。24 单位外隐藏额外叶簇，40 单位外关闭投影。开关直接切换，缓慢跨越阈值时可能看见细节跳变。
+- 以相机到树根的距离切换细节。默认 12 单位内，红枫、银杏、樱花、垂柳用独立枝叶替换叶簇，樟树和榉树补充独立折面叶片。图鉴的近景阈值设为 18。24 单位外隐藏额外叶簇，40 单位外关闭投影。开关直接切换，缓慢跨越阈值时可能看见细节跳变。
+- 多树场景可用 `updateTrees(trees, seconds, camera, 2)` 统一限制自动近景数量。固定档位仍由调用者决定。
+- 旧项目若只想分发一个树木模块，可用已有的 esbuild 在仓库根目录执行 `esbuild skills/threejs-trees/assets/trees.js --bundle --format=esm --external:three --outfile=build/trees.js`。将生成文件连同许可复制到目标项目，沿用原导入路径。独立远林另取 `grove.js`。
 
 ### 看懂每一步
 
@@ -225,6 +243,10 @@ renderer.setAnimationLoop(ms => {
 
 | 对比图 | 从 A 到 B | 看哪里 |
 | --- | --- | --- |
+| [红枫侧看](previews/trees/fold.jpg) | 中景到近景 | 同一段细枝如何换成逐片折面叶 |
+| [银杏换季](previews/trees/season.jpg) | 夏绿到秋黄 | 主枝与叶序保持稳定 |
+| [春樱开放](previews/trees/blossom.jpg) | bloom 从 0 到 1 | 五瓣从同一花托展开 |
+| [樱树骨架](previews/trees/skeleton.jpg) | 隐藏到显示花冠 | 观察主枝留白与开花位置 |
 | [渐细分叉](previews/wood.jpg) | curvature 从 0 到 1，暂时隐藏叶子 | 看子枝如何沿主干长出，低处分叉留有空隙 |
 | [树冠受光](previews/normals.jpg) | blend 从 0 到 0.63 | 看小叶簇如何合成有体积的树冠 |
 | [冷暖分层](previews/tones.jpg) | tones 从 0 到 1 | 看树顶偏暖，底部偏青，亮色不跟随镜头 |
@@ -237,7 +259,7 @@ renderer.setAnimationLoop(ms => {
 **风动** · 左侧无风，右侧风力 1.5，每段循环 4 秒。先看樟树主干分叉保持原位，再看垂柳梢端和地面树影。
 
 ![樟树无风和微风对照](previews/camphor-wind.gif)
-![垂柳无风和微风对照](previews/willow-wind.gif)
+![垂柳无风和微风对照](previews/trees/willow.gif)
 
 ### 树木适用范围
 
@@ -247,11 +269,11 @@ renderer.setAnimationLoop(ms => {
 
 八篇示例使用 Three.js 0.180.0 的 WebGLRenderer。树木示例还使用 Canvas 2D 与方向光阴影。升级版本时请复测着色器。WebGPU、点光源动态阴影和导出为静态模型需要另做适配。
 
-执行 `npm test` 可在本机浏览器里检查六种树、远近切换、种子复现、枝干稳定、风动和投影，以及五种天色、云层分速、羽毛云混合量、薄雾范围与几何不变性。其余各篇验证开关差异、暂停重播、帆船高度、白鹭进度、萤火虫避光与页面入口。花卉篇另测三档几何、实例合批、时间倒回、鼠标与模拟触控绘制、取消、撤销和流畅模式。测试在 Windows 默认调用 Edge，其他平台调用 Chrome，也可通过环境变量 `BROWSER_PATH` 指定本地 Chromium 系浏览器的可执行文件。浏览器仅用于开发测试和预览。
+执行 `npm test` 可在本机浏览器里检查九种树、十一种姿态、换季骨架、叶面方向、近景预算、远近切换、种子复现、枝干稳定、风动和投影，以及五种天色、云层分速、羽毛云混合量、薄雾范围与几何不变性。其余各篇验证开关差异、暂停重播、帆船高度、白鹭进度、萤火虫避光与页面入口。花卉篇另测三档几何、实例合批、时间倒回、鼠标与模拟触控绘制、取消、撤销和流畅模式。测试在 Windows 默认调用 Edge，其他平台调用 Chrome，也可通过环境变量 `BROWSER_PATH` 指定本地 Chromium 系浏览器的可执行文件。浏览器仅用于开发测试和预览。
 
 ### 重新采集八篇图鉴
 
-开发时安装上文中的 Python 依赖。依次执行以下命令更新单篇的同机位图和动图，把 `coast` 替换为 `trees`、`sky`、`meadow`、`river`、`night`、`wildlife` 或 `flowers` 可重做对应篇目的新增对照。原有天空图组使用上文的专用脚本。树木篇的原有图组保留，新增采集只重做远林对照。
+开发时安装上文中的 Python 依赖。依次执行以下命令更新单篇的同机位图和动图，把 `coast` 替换为 `trees`、`sky`、`meadow`、`river`、`night`、`wildlife` 或 `flowers` 可重做对应篇目的新增对照。原有天空图组使用上文的专用脚本。树木篇的原有图组保留，`trees` 会生成六组同机位对照和垂柳动图。另用 `node tests/trees-gallery.js` 和 `python tests/trees-gallery.py` 重建树种、树形、枝头、四季与花苞图。
 
 ```sh
 node tests/capture.js coast

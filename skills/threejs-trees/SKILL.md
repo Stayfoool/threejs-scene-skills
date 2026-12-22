@@ -1,42 +1,50 @@
 ---
 name: threejs-trees
-description: 在 Three.js 浏览器场景中创建、移植或调优程序化风格化树木。适用于樟树、榉树、水杉、松树、灌木和垂柳的树形、叶片、树冠受光、近远细节、微风与同步树影。Use for procedural Three.js trees and foliage.
+description: 在 Three.js WebGL 场景中创建或调优程序化树木、灌木与远景林带。适用于红枫、银杏、樱花、垂柳等树种的树形、四季、花苞、独立折面叶片、风动和同步树影，尤其适合排查树冠成团、近看像纸片和切换细节时树形跳变。地面花境与轨迹生长见 threejs-flowers。
 ---
 
 # Three.js 风格化树木
 
-先看项目采用的渲染器、单位、光照方向、地面高度及动画循环。根据镜头距离选择树种和预算。若用户只需要评审或解释，直接说明影响画面的参数和验收办法。
+先确认宿主的尺度、光照方向、树根位置、观察距离与渲染循环。只要评审时，指出最可能的成因及验证机位。做局部调整时保留宿主的地形、相机和控制器。
 
-## 接入
+## 在已有场景种树
 
-- 在使用 WebGLRenderer 的浏览器项目中，将 [assets/trees.js](assets/trees.js) 和随附的 [LICENSE](LICENSE) 放进目标模块目录，沿用项目的 `three` 依赖。示例验证版本为 0.180.0。纯 HTML 页面需用 import map 把 `three` 映射到 `three.module.js`，通过 HTTP 打开页面。使用构建工具时可直接解析包名。文件通过 Canvas 2D 现场绘制枝叶。涉及服务端渲染时在客户端挂载后调用。
-- 在目标项目已有循环中调用更新。下例假设入口与模块同目录，时间来自 requestAnimationFrame，单位为毫秒。按场景坐标调整树根。保留项目原有的相机和渲染调用。
+复制 [trees.js](assets/trees.js)、[species.js](assets/species.js)、[architecture.js](assets/architecture.js)、[foliage.js](assets/foliage.js)、[seasonal.js](assets/seasonal.js) 和 [许可](LICENSE)，保持五个模块相邻。只依赖宿主的 `three`，无需安装花卉篇。验证环境为 Three.js 0.180.0、WebGLRenderer、Y 轴朝上。Canvas 2D 在浏览器端绘制叶片。原生模块需用 import map 映射 `three`，通过 HTTP 打开。
 
 ```js
 import { createTree } from './trees.js';
 
-const tree = createTree({ type: 'willow', height: 6, seed: 23 });
+const tree = createTree({
+  type: 'maple', form: 'waterside', seed: 42,
+  season: 'autumn', age: 0.85, height: 6
+});
 tree.object.position.set(2, 0, -1);
 scene.add(tree.object);
 
-// 放进已有帧循环，在 renderer.render 之前执行
-tree.update(timeMs / 1000, camera);
+// 在宿主已有循环内、调用 renderer.render 之前执行
+function tick(timeMs) {
+  tree.update(timeMs / 1000, camera);
+}
 ```
 
-- 需要树影时打开 `renderer.shadowMap.enabled`、方向光的 `castShadow` 和地面的 `receiveShadow`。把整棵树及投影区域放入阴影相机范围。传给 `sun` 的是树局部空间中指向光源的向量。移除树时调用 `tree.dispose()`。
-- 若项目使用 WebGPU、点光源阴影或离线模型导出，先说明移植范围。该实现的风动依赖 WebGL 着色器和方向光深度材质。
+树根在组原点。偏向水面的方向默认为局部 +X，按岸线旋转组。传入的 `sun` 为局部空间指向光源的非零向量。开启方向光投影、地面接影和渲染器阴影，确保阴影相机覆盖树冠与投影范围。替换或移除时调用 `tree.dispose()`。
 
-远处需要成片防护林时，可单独复制 [grove.js](assets/grove.js)，导入 `createGrove` 后执行 `const grove = createGrove(); grove.object.position.z = -16; scene.add(grove.object);`。退出时调用 `grove.dispose()`。两排林带共用两次实例绘制，适合远景，近处继续用 createTree。林带尺寸由 groups、spacing、height 控制。
+## 按需求选择
 
-## 把握树形与风动
+1. **先认树种，再定姿态。** 用 [树种图鉴](references/species.md) 选叶形、花期和分枝习性。用 [树形设计](references/tree-forms.md) 决定主干、偏冠与成熟度。需要个体差异时换 `seed`，移栽与换季沿用原种子。四季和开花程度是创建参数。
+2. **树冠成团或侧看像纸。** 先用 `tree.setSkeleton(true)` 看主干和空隙，恢复后在同一枝头检查正面、侧面与仰视。对照 [叶片与花朵](references/foliage.md) 检查叶序、折面、枝叶连接及近景替换。春樱以 `bloom` 设定开花程度，花境绘制交给花卉篇。
+3. **近远切换或成片布置。** 查看 [调参与性能](references/tuning.md)。多树可用 `updateTrees(trees, seconds, camera, 2)` 统一分配近景。远处整片林带可单独复制 [grove.js](assets/grove.js)，使用 `createGrove()`、`scene.add(grove.object)`、`grove.dispose()`。
 
-1. 先看轮廓。让子枝从父枝曲线上取点，保持渐细、适度弯曲。樟树保留低处分叉间的空隙。垂柳用同一条曲线从枝端外拱到柳梢，沿途连续铺叶，避免顶部堆球再接垂直条带。
-2. 用叶簇局部法线与树冠整体法线混合。树顶偏黄绿，背光内部偏青绿。默认不按镜头角度叠加金色透光。
-3. 固定木质骨架。让叶簇和附属独立叶围绕同一连接点小幅转动，柳条越靠近末梢越柔软。让颜色和阴影通道共享时间与变形函数，透明裁剪阈值一致。
-4. 调参、适配远景或排查问题时读 [references/tuning.md](references/tuning.md)。在用户目标场景中实测。做视觉改进时逐项保留同种子、同机位、同光照和同一时刻的前后对比，风动用同时间轴的循环动图。说明测过的设备或渲染器、适用距离和剩余限制。
+## 交付检查
+
+固定种子、光照、镜头和时刻，一次切换一个条件。核对换季与切档后主分叉保持原位，花苞与开放花共用花托，摆动时木质枝不漂移、柳梢和投影同步。视觉修改提供同机位对照，风动使用同时间轴。报告实际设备、渲染次数和三角形数，注明适用距离。WebGPU、点光源阴影和静态模型导出需单独适配。
 
 ## 设计与技术参考 · Credits
 
 感谢 `@blendi`、`@rehan`、`@pmar` 和 `@nick` 创作的 [Small Magic](https://patch.gg/games/blendi/small-magic)。我们参考了作品中的植被层次和枝叶动态，也阅读了 [v2.2.1 公开源码镜像](https://github.com/alan313313/small-magic)，研究叶簇布局、树冠受光和远景简化。本篇基于 Three.js 独立实现。
 
 Inspired by and technically informed by Small Magic. Independently implemented using Three.js.
+
+感谢 AMIX · Haruki Tominaga 的 [FABOTANIC](https://amix-design.com/tl/fab-botanic/lang_en/)。它对树种差异、分枝姿态、叶片形态与季节变化的呈现，启发了本篇的树形预设和枝头观察设计。树木几何与纹理由本仓库的程序独立生成。
+
+Special thanks to AMIX and Haruki Tominaga for [FABOTANIC](https://amix-design.com/tl/fab-botanic/lang_en/). Its exploration of plant forms and seasonal variation inspired our tree presets and close-up foliage studies. We implemented the geometry and textures independently in Three.js.

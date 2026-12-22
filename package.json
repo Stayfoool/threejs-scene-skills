@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "license": "MIT",
-  "scripts": { "start": "node serve.js", "test": "node tests/check.js && node tests/sky.js && node tests/wildlife.js && node tests/chapters.js && node tests/flowers.js" },
+  "scripts": { "start": "node serve.js", "test": "node tests/check.js && node tests/trees.js && node tests/sky.js && node tests/wildlife.js && node tests/chapters.js && node tests/flowers.js" },
   "dependencies": { "three": "0.180.0" },
   "devDependencies": { "playwright-core": "1.56.1" }
 }

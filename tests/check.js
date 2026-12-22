@@ -38,8 +38,10 @@ await withPage(async page => {
       for (const [d,level] of [[11,'near'],[16,'mid'],[28,'far'],[42,'far']]) {
         camera.position.set(0,0,d);
         check(tree.update(0,camera) === level,'wrong detail');
-        check(crown.castShadow === (d<40),'shadow range');
-        check(object.getObjectByName('fine').visible === (d<24),'sprig range');
+        const close = ['maple','ginkgo','cherry','willow'].includes(type) && d<12;
+        check(crown.visible===!close && crown.castShadow === (!close && d<40),'shadow range');
+        check(object.getObjectByName('fine').visible === (!close && d<24),'sprig range');
+        if(close)check(object.getObjectByName('blades').castShadow,'independent leaf shadows');
         const singles = object.getObjectByName('blades');
         if (['camphor','zelkova'].includes(type)) check(singles.visible === (d<12),'leaf range');
         counts.push(object.children.reduce((sum,m)=>sum+(m.visible ? m.geometry.index.count/3 : 0),0));
