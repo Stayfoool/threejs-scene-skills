@@ -87,6 +87,42 @@ await withPage(async page=>{
       check(!mesh(tree,'crown').visible&&!mesh(tree,'fine').visible,'double foliage');
       tree.dispose();
     }
+    // Retained tufts must stay attached when distance changes.
+    const pine=createTree({type:'pine',detail:'auto',seed:23});
+    pine.update(0);
+    const blades=mesh(pine,'blades');
+    const pos=blades.geometry.attributes.position;
+    // Each coarse layer preserves generation order, so scan the near vertices once per layer.
+    const root=new Vector3();
+    let checked=0;
+    for(const layer of ['crown','fine']){
+      let next=0;
+      const {position,uv}=mesh(pine,layer).geometry.attributes;
+      for(let i=0;i<position.count;i+=4){
+        if(uv.getX(i)<.1)continue;
+        const mid=new Vector3().fromBufferAttribute(position,i)
+          .lerp(new Vector3().fromBufferAttribute(position,i+1),.5);
+        while(next<pos.count&&root.fromBufferAttribute(pos,next).distanceTo(mid)>1e-6)next+=6;
+        check(next<pos.count,'detached pine tuft');
+        next+=6;
+        checked++;
+      }
+    }
+    check(checked>0&&checked<pos.count/6,'pine simplification');
+    const atlas=blades.material.map.image;
+    const pixels=atlas.getContext('2d').getImageData(64,0,256,256).data;
+    let brokenRows=0;
+    for(let y=0;y<256;y++){
+      let runs=0,inside=false;
+      for(let x=0;x<256;x++){
+        const opaque=pixels[(y*256+x)*4+3]>80;
+        if(opaque&&!inside)runs++;
+        inside=opaque;
+      }
+      if(runs>=5)brokenRows++;
+    }
+    check(brokenRows>40,'pine tuft lost fine needle gaps');
+    pine.dispose();
     const poses=new Set();
     for(const form in forms){
       const a=createTree({type:'maple',form,age:.35,detail:'far'});

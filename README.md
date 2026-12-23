@@ -211,7 +211,7 @@ python tests/compose-sky.py
 
 ![整树和同一枝头的两个角度](previews/trees/details.jpg)
 
-[樟树、榉树、水杉、松树和灌木的枝头与侧面](previews/trees/branches.jpg) · 观察樟树的三出脉、榉树的锯齿叶缘、水杉的成对羽叶、松树的针叶束与灌木的交错侧梢。
+[樟树、榉树、水杉、松树和灌木的枝头与侧面](previews/trees/branches.jpg) · 观察樟树的三出脉、榉树的锯齿叶缘、水杉的成对羽叶、松树主梢与侧梢上错开的短针束与灌木的交错侧梢。
 
 [同一棵樱树的四季](previews/trees/seasons.jpg) · [花苞、初开与盛开](previews/trees/stages.jpg) · [同种子红枫的六种姿态](previews/trees/forms.jpg)
 
@@ -235,7 +235,7 @@ renderer.setAnimationLoop(ms => {
 
 - 原有 `createTree()` 调用和 `species` 名称表保留，新增 `forms` 和 `seasons`。树种决定叶形与习性，树形调节个体姿态。换季请保留种子及变换，替换树实例。树根默认在原点。用 `tree.object.position.set(x, y, z)` 落到地面，用 `tree.setWind(0)` 停风。
 - 打开渲染器阴影、方向光投影和地面接影，调整阴影相机覆盖树与投影。完整设置见 [示例入口](example/app.js)。离开场景时调用 `tree.dispose()`。
-- 以相机到树根的距离切换细节。九种树在所有档位都逐片定向，同枝连续三片叶的叶面相互错开。默认 12 单位内生成折面叶或立体花，图鉴的近景阈值设为 18。中远景每片叶简化为一个四边形，24 单位外隐藏细梢，40 单位外关闭投影。开关直接切换，缓慢跨越阈值时可能看见细节跳变。
+- 以相机到树根的距离切换细节。各档位都让同枝连续三个叶面相互错开。松树以短针束为单位独立定向，束内细针由程序纹理绘制。默认 12 单位内生成折面叶或立体花，图鉴的近景阈值设为 18。中远景每片叶或每束松针简化为一个四边形，24 单位外隐藏细梢，40 单位外关闭投影。开关直接切换，缓慢跨越阈值时可能看见细节跳变。
 - 多树场景可用 `updateTrees(trees, seconds, camera, 2)` 统一限制自动近景数量。固定档位仍由调用者决定。
 - 旧项目若只想分发一个树木模块，可用已有的 esbuild 在仓库根目录执行 `esbuild skills/threejs-trees/assets/trees.js --bundle --format=esm --external:three --outfile=build/trees.js`。将生成文件连同许可复制到目标项目，沿用原导入路径。独立远林另取 `grove.js`。
 

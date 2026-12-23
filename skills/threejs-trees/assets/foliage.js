@@ -32,6 +32,22 @@ function paint(g,type,look){
   gradient.addColorStop(0,'#969487');gradient.addColorStop(.6,'#eae7dc');gradient.addColorStop(1,'#fffef6');
   g.fillStyle=gradient;
   const kind=profiles[type].leaf;
+  if(type==='pine'){
+    // A small tuft. Keep the outer needles sparse so the tip breaks up against the sky.
+    const r=random(711);
+    g.lineCap='round';
+    line(0,0,0,-161,6,'#847865');
+    for(let i=0;i<96;i++){
+      const t=r(),y=-158*t;
+      const a=(i%2?1:-1)*r(.18,1.31)*(1-.47*t);
+      const length=r(43,117)*(1-.52*t);
+      const x=Math.sin(a)*length,v=y-Math.cos(a)*length;
+      const color=['#788e88','#93aaa0','#b7c5a9','#dae0bb','#fff6d7'][Math.floor(t*2+r(0,2.6))];
+      line(0,y,x,v,r(2.2,4.6),color);
+      line(x*.6,y*.4+v*.6,x*1.06,v-4,1.4,color);
+    }
+    return;
+  }
   if(profiles[type].needle){
     g.beginPath();g.moveTo(-41,0);
     g.quadraticCurveTo(-130,-120,8,-251);
@@ -212,23 +228,41 @@ function sideAxis(axis,angle){
   return vec().crossVectors(axis,Math.abs(axis.y)>.998?vec(1,0,0):up).normalize().applyAxisAngle(axis,angle);
 }
 
-function needles(node,emit,r,close,pine){
+// A compact tuft is the unit of orientation. Branches, pivots and retained
+// tuft bases stay in place across LODs. Never paint a whole fork on one quad.
+function pineShoot(node,emit,r,close,stems){
+  const {axis,anchor,length,roll,level}=node;
+  for(let k=0;k<3;k++){
+    const side=k===0?0:k===1?1:-1;
+    const root=anchor.clone().addScaledVector(axis,side?length*(.15+.1*k):0);
+    const along=axis.clone().addScaledVector(sideAxis(axis,roll+.24*k),side*r(.72,1.16)).normalize();
+    const reach=length*(side?r(.48,.65):1);
+    if(side)stem(stems,root,root.clone().addScaledVector(along,reach),anchor,1,1,.00067,close);
+    const rows=side?8:11;
+    for(let i=0;i<rows;i++){
+      const t=(i+r(.25,.85))/rows;
+      const base=root.clone().addScaledVector(along,t*reach);
+      const turnAngle=roll+i*turn+side*.61+r(-.21,.21);
+      const d=sideAxis(along,turnAngle).multiplyScalar(r(.62,1.2)*(1-.56*t*t))
+        .addScaledVector(along,.92).normalize();
+      const size=length*r(.27,.43)*(1+.32*level)*(side ? .84 : 1)*(1-.16*t*t);
+      const tilt=r(-1.44,1.44),tint=r(.8,1.09)+.24*t,width=size*r(.78,1);
+      if(close||i%2===k%2)emit(base,d,tilt,size*(close?1:1.25),width*(close?1:1.39),tint);
+    }
+  }
+}
+
+function redwoodShoot(node,emit,r,close){
   const {axis,anchor,length,roll}=node;
-  const rows=pine?11:16;
-  for(let i=0;i<rows;i++){
-    const t=(i+r(.4,.95))/rows;
+  for(let i=0;i<16;i++){
+    const t=(i+r(.4,.95))/16;
     const base=anchor.clone().addScaledVector(axis,t*length);
-    // Pine bundles spiral around the shoot. Redwood pairs follow a twisting rachis.
-    const angle=roll+(pine?turn*i:t*.96);
-    for(let j=0;j<(pine?3:2);j++){
-      const a=angle+(pine?(j-1)*.65:j*Math.PI)+r(-.24,.24);
-      const d=sideAxis(axis,a).addScaledVector(axis,pine?r(.36,1.35):r(.06,.51)).normalize();
-      const size=length*(pine ? .46:.42)*(1+.42*node.level)*r(.81,1.18)*(1-.4*t*t);
+    for(let j=0;j<2;j++){
+      const a=roll+t*.96+j*Math.PI+r(-.24,.24);
+      const d=sideAxis(axis,a).addScaledVector(axis,r(.06,.51)).normalize();
+      const size=length*.42*(1+.42*node.level)*r(.81,1.18)*(1-.4*t*t);
       const tilt=r(-1.44,1.44),tint=r(.74,1.2);
-      const keep=pine ? j===i%3||(i%2===0&&j===(i+1)%3) : i%2===0;
-      if(close||keep){
-        emit(base,d,tilt,size,size*(pine ? .15:.232)*(close?1:1.78),tint);
-      }
+      if(close||i%2===0)emit(base,d,tilt,size,size*.232*(close?1:1.78),tint);
     }
   }
 }
@@ -274,7 +308,8 @@ export function detailShoot(node,options,blades,stems,close=true){
   const recent=[], n=radial(dir,1.18+slope*.28).normalize();
   const emit=(base,d,roll,size,width,brightness)=>blade(blades,base,d,roll,size,width,n,
     color.clone().multiplyScalar(brightness),anchor,1,.34+.12*Math.sin(roll*3),recent,close);
-  if(profiles[type].needle)return needles(node,emit,r,close,type==='pine');
+  if(type==='pine')return pineShoot(node,emit,r,close,stems);
+  if(type==='redwood')return redwoodShoot(node,emit,r,close);
   if(!profiles[type].leaf)return broadleaf(node,emit,r,close,stems,type);
   const fan=type==='ginkgo', maple=type==='maple';
   const rows=look.flowers?2:fan?5:maple?6:8;

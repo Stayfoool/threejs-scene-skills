@@ -1,6 +1,6 @@
 ---
 name: threejs-trees
-description: 在 Three.js WebGL 场景中创建或调优程序化树木、灌木与远景林带。适用于红枫、银杏、樱花、垂柳等树种的树形、四季、花苞、独立折面叶片、风动和同步树影，尤其适合排查树冠成团、近看像纸片和切换细节时树形跳变。地面花境与轨迹生长见 threejs-flowers。
+description: 在 Three.js WebGL 场景中创建或调优程序化树木、灌木与远景林带。适用于红枫、银杏、樱花、垂柳、松树等树种的树形、四季、花苞、独立折面叶片、风动和同步树影，尤其适合排查树冠成团、近看像纸片和切换细节时树形跳变。地面花境与轨迹生长见 threejs-flowers。
 ---
 
 # Three.js 风格化树木
@@ -32,7 +32,7 @@ function tick(timeMs) {
 ## 按需求选择
 
 1. **先认树种，再定姿态。** 用 [树种图鉴](references/species.md) 选叶形、花期和分枝习性。用 [树形设计](references/tree-forms.md) 决定主干、偏冠与成熟度。需要个体差异时换 `seed`，移栽与换季沿用原种子。四季和开花程度是创建参数。
-2. **树冠成团或侧看像纸。** 先用 `tree.setSkeleton(true)` 看主干和空隙，恢复后在同一枝头检查正面、侧面与仰视。对照 [叶片与花朵](references/foliage.md) 检查同枝相邻三片叶的实际夹角、折面、枝叶连接及近景替换。逐档确认每个叶面只承载一片叶。春樱以 `bloom` 设定开花程度，花境绘制交给花卉篇。
+2. **树冠成团或侧看像纸。** 先用 `tree.setSkeleton(true)` 看主干和空隙，恢复后在同一枝头检查正面、侧面与仰视。对照 [叶片与花朵](references/foliage.md) 检查同枝相邻三片叶的实际夹角、折面、枝叶连接及近景替换。逐档确认每个叶面只承载一片叶。松树以短针束为单位，检查束间错角和侧梢连接。春樱以 `bloom` 设定开花程度，花境绘制交给花卉篇。
 3. **近远切换或成片布置。** 查看 [调参与性能](references/tuning.md)。多树可用 `updateTrees(trees, seconds, camera, 2)` 统一分配近景。远处整片林带可单独复制 [grove.js](assets/grove.js)，使用 `createGrove()`、`scene.add(grove.object)`、`grove.dispose()`。
 
 ## 交付检查
